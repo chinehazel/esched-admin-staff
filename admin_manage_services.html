@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Registry | LGU Iligan e-Sched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin_manage_services.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">SUPERADMIN</span>
+                    <span class="expanded-label">SUPERADMIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <div class="hero-left">
+                    <h1 class="hero-title">Medical Service Registry</h1>
+                    <p class="hero-subtitle">Global definitions for <strong>Iligan City Clinical Services</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png" alt="CHO Logo">
+                <span>LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Close">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="admin_dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="admin_manage_users.html" class="sidebar-link">Manage Users</a>
+        <a href="admin_manage_facilities.html" class="sidebar-link">Manage Facilities</a>
+        <a href="admin_manage_services.html" class="sidebar-link">Manage Services</a>
+        <a href="employee_registry.html" class="sidebar-link">Employee Registry</a>
+        <a href="admin_audit_logs.html" class="sidebar-link active">Audit Logs</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <div class="action-row">
+        <div class="search-bar">
+            <span class="search-bar__icon">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+            </span>
+            <input type="text" id="serviceSearch" onkeyup="filterServices()"
+                placeholder="Filter services by name..." class="input-search">
+            <!-- Optional flash message -->
+            <span class="flash-pill" id="flashPill" style="display:none;">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                Registry Updated
+            </span>
+        </div>
+        <button onclick="openRegisterModal()" class="btn-register">+ Add New Service Type</button>
+    </div>
+
+    <div class="table-wrap">
+        <table class="services-table">
+            <thead>
+                <tr>
+                    <th class="col-name">Service Name</th>
+                    <th class="col-status">Network Status</th>
+                    <th class="col-actions">Management</th>
+                </tr>
+            </thead>
+            <tbody id="serviceTableBody">
+                <!-- Active service -->
+                <tr>
+                    <td><span class="service-name">Prenatal Consultation</span></td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td>
+                        <button class="btn-edit" onclick="openEditModal({service_id:1,servicename:'Prenatal Consultation'})">
+                            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            Edit Name
+                        </button>
+                        <button class="btn-icon btn-icon--deactivate" onclick="confirmDeactivate('Prenatal Consultation')" title="Deactivate">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Active service -->
+                <tr>
+                    <td><span class="service-name">Immunization</span></td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td>
+                        <button class="btn-edit" onclick="openEditModal({service_id:2,servicename:'Immunization'})">
+                            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            Edit Name
+                        </button>
+                        <button class="btn-icon btn-icon--deactivate" onclick="confirmDeactivate('Immunization')" title="Deactivate">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Disabled service -->
+                <tr class="row-inactive">
+                    <td><span class="service-name">Family Planning</span></td>
+                    <td><span class="status-badge status-inactive">Disabled</span></td>
+                    <td>
+                        <button class="btn-edit" onclick="openEditModal({service_id:3,servicename:'Family Planning'})">
+                            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            Edit Name
+                        </button>
+                        <button class="btn-icon btn-icon--activate" onclick="confirmActivate('Family Planning')" title="Activate">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ========== ADD / EDIT MODAL ========== -->
+<div id="serviceModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Register Service</h3>
+            <span onclick="closeModal()" class="modal-close">&times;</span>
+        </div>
+        <form action="#" method="POST" class="modal-body">
+            <input type="hidden" name="action" id="modalAction" value="add">
+            <input type="hidden" name="service_id" id="modalServiceId">
+
+            <div class="form-group">
+                <label class="form-label">Official Service Designation</label>
+                <input type="text" name="servicename" id="modalServiceName"
+                    placeholder="e.g. Prenatal Consultation" required class="form-input">
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" id="modalSubmitBtn" class="btn-save">Save to Registry</button>
+                <button type="button" onclick="closeModal()" class="btn-cancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openRegisterModal() {
+    document.getElementById('modalTitle').innerText = "Register Service";
+    document.getElementById('modalAction').value = "add";
+    document.getElementById('modalServiceName').value = "";
+    document.getElementById('modalSubmitBtn').innerText = "Save to Registry";
+    openModal();
+}
+
+function openEditModal(service) {
+    document.getElementById('modalTitle').innerText = "Update Service Name";
+    document.getElementById('modalAction').value = "update";
+    document.getElementById('modalServiceId').value = service.service_id;
+    document.getElementById('modalServiceName').value = service.servicename;
+    document.getElementById('modalSubmitBtn').innerText = "Apply Updates";
+    openModal();
+}
+
+function openModal() { document.getElementById('serviceModal').classList.add('active'); }
+function closeModal() { document.getElementById('serviceModal').classList.remove('active'); }
+
+function confirmDeactivate(name) {
+    if (confirm(`Deactivate ${name}?`)) {
+        showFlash();
+    }
+}
+function confirmActivate(name) {
+    if (confirm(`Activate ${name}?`)) {
+        showFlash();
+    }
+}
+
+function showFlash() {
+    const pill = document.getElementById('flashPill');
+    pill.style.display = 'inline-flex';
+    setTimeout(() => { pill.style.display = 'none'; }, 3000);
+}
+
+function filterServices() {
+    const filter = document.getElementById('serviceSearch').value.toUpperCase();
+    const rows = document.getElementById('serviceTableBody').rows;
+    for (let row of rows) {
+        const name = row.cells[0].textContent;
+        row.style.display = name.toUpperCase().includes(filter) ? '' : 'none';
+    }
+}
+
+window.addEventListener('click', e => {
+    if (e.target.id === 'serviceModal') closeModal();
+});
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen = sidebar.classList.toggle('open');
+    ov.style.display = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none' : 'flex';
+}
+window.addEventListener('scroll', () => {
+    document.querySelector('.nav-hamburger')?.classList.toggle('scrolled', window.scrollY > 80);
+});
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+});
+</script>
+
+</body>
+</html>

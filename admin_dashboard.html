@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | LGU Iligan e-Sched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin_dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+
+    <!-- HERO -->
+    <div class="hero-banner">
+
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png">
+                    <span>LGU Iligan – CHO</span>
+                </div>
+            </div>
+
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">SUPERADMIN</span>
+                    <span class="expanded-label">SUPERADMIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <!--inside hero -->
+        <div class="hero-content">
+            <h1 class="hero-facility-name">Admin Dashboard</h1>
+            <p class="hero-subtitle">
+                City-wide overview — LGU Iligan Health Office
+                <span class="live-dot"></span>
+            </p>
+            <span class="page-header__date">May 06, 2026</span>
+        </div>
+
+        <!--  inside hero -->
+        <div class="kpi-wrapper">
+            <div class="kpi-grid">
+                <div class="kpi-card"><div class="kpi-card__value">12</div><small class="kpi-card__label">Total Facilities</small></div>
+                <div class="kpi-card"><div class="kpi-card__value">147</div><small class="kpi-card__label">Patients Served Today</small></div>
+                <div class="kpi-card"><div class="kpi-card__value">23</div><small class="kpi-card__label">Current City Queue</small></div>
+                <div class="kpi-card"><div class="kpi-card__value">68</div><small class="kpi-card__label">Total Personnel</small></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png">
+                <span>LGU Iligan – CHO</span>
+            </div>
+        </div>
+
+        <a href="admin_dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="admin_manage_users.html" class="sidebar-link">Manage Users</a>
+        <a href="admin_manage_facilities.html" class="sidebar-link">Manage Facilities</a>
+        <a href="admin_manage_services.html" class="sidebar-link">Manage Services</a>
+        <a href="employee_registry.html" class="sidebar-link">Employee Registry</a>
+        <a href="admin_audit_logs.html" class="sidebar-link active">Audit Logs</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="below-hero">
+        <main class="main-content">
+
+        <div class="dashboard-grid__main">
+
+    <div class="panel">
+        <div class="panel__header">
+            <h3 class="panel__title">7-DAY APPOINTMENT TREND</h3>
+            <button onclick="window.print()" class="btn btn--download">
+    <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    Download Data
+</button>
+        </div>
+        <div class="chart-box">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3 class="panel__title panel__title--standalone">TOP CLINICAL SERVICES (OVERALL)</h3>
+        <div class="chart-box chart-box--tall">
+            <canvas id="serviceChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+        </main>
+    </div>
+
+</div>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // PHP: $trend_labels, $trend_counts come from server. Static sample below.
+    const trendLabels = ['Apr 30', 'May 01', 'May 02', 'May 03', 'May 04', 'May 05', 'May 06'];
+    const trendCounts = [42, 55, 38, 61, 73, 48, 50];
+
+    // PHP: $svc_labels, $svc_counts come from server. Static sample below.
+    const svcLabels = ['Prenatal Consultation', 'Immunization', 'General Checkup', 'Dental', 'Family Planning'];
+    const svcCounts = [120, 95, 80, 60, 45];
+
+new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+        labels: trendLabels,
+        datasets: [{
+            label: 'Appointments',
+            data: trendCounts,
+            borderColor: '#1e3a8a',
+            backgroundColor: 'rgba(30, 58, 138, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5,
+            pointBackgroundColor: '#1e3a8a'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,   // ← ADD THIS
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, grid: { display: false } },
+            x: { grid: { display: false } }
+        }
+    }
+});
+
+new Chart(document.getElementById('serviceChart'), {
+    type: 'bar',
+    data: {
+        labels: svcLabels,
+        datasets: [{
+            data: svcCounts,
+            backgroundColor: ['#1e3a8a', '#3F63D5', '#6B8AE0', '#9BB0EC', '#C8D2F4'],
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,   // ← ADD THIS
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: {
+            x: { grid: { display: false } },
+            y: { grid: { display: false } }
+        }
+    }
+});
+
+    // Sidebar
+    function toggleSidebar() {
+        const sidebar   = document.getElementById('sidebar');
+        const ov        = document.getElementById('sidebar-overlay');
+        const hamburger = document.querySelector('.nav-hamburger');
+        const isOpen    = sidebar.classList.toggle('open');
+        ov.style.display        = isOpen ? 'block' : 'none';
+        hamburger.style.display = isOpen ? 'none'  : 'flex';
+    }
+
+    window.addEventListener('scroll', function () {
+        const btn = document.querySelector('.nav-hamburger');
+        if (!btn) return;
+        btn.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    function toggleProfile() {
+        document.getElementById('profilePill').classList.toggle('open');
+    }
+
+    document.addEventListener('click', function (e) {
+        const pill = document.getElementById('profilePill');
+        if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+    });
+
+    // --- AUTO-HIGHLIGHT ACTIVE LINK ---
+    document.addEventListener("DOMContentLoaded", function() {
+        const currentUrl = window.location.pathname.split("/").pop();
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            const linkPath = link.getAttribute('href');
+            if (currentUrl === linkPath) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facility Details | LGU Iligan e-Sched</title>
+    <link rel="stylesheet" href="facility_details.css">
+</head>
+<body>
+
+    <!-- ========== TOP NAVBAR ========== -->
+    <nav class="topnav">
+        <div class="topnav__left">
+            <button class="topnav__hamburger" id="sidebarToggle" aria-label="Toggle sidebar">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="topnav__brand">
+                <div class="topnav__brand-icon">E</div>
+                <span class="topnav__brand-text">LGU ILIGAN <strong>e-Sched</strong></span>
+            </div>
+        </div>
+        <div class="topnav__right">
+            <div class="topnav__user">
+                <span class="topnav__username">SUPERADMIN</span>
+                <span class="topnav__role">ADMIN</span>
+            </div>
+            <!-- PHP: href="logout.php" -->
+            <a href="#" class="topnav__logout">Logout</a>
+        </div>
+    </nav>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="sidebar__nav">
+            <a href="admin_dashboard.html" class="sidebar__link">
+                <span class="sidebar__icon">📊</span>
+                <span class="sidebar__label">Dashboard</span>
+            </a>
+            <a href="admin_manage_users.html" class="sidebar__link">
+                <span class="sidebar__icon">👤</span>
+                <span class="sidebar__label">User Management</span>
+            </a>
+            <a href="employee_registry.html" class="sidebar__link">
+                <span class="sidebar__icon">🗂️</span>
+                <span class="sidebar__label">Employee Registry</span>
+            </a>
+            <a href="admin_manage_facilities.html" class="sidebar__link sidebar__link--active">
+                <span class="sidebar__icon">🏥</span>
+                <span class="sidebar__label">Facility Hub</span>
+            </a>
+            <a href="admin_manage_services.html" class="sidebar__link">
+                <span class="sidebar__icon">🩹</span>
+                <span class="sidebar__label">Service Registry</span>
+            </a>
+            <a href="admin_audit_logs.html" class="sidebar__link">
+                <span class="sidebar__icon">📋</span>
+                <span class="sidebar__label">Audit Logs</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ========== SIDEBAR OVERLAY (mobile) ========== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content" id="mainContent">
+
+        <div class="page-wrap">
+
+            <!-- ========== BACK LINK ========== -->
+            <div class="back-link-wrap">
+                <!-- PHP: if Admin → "Master Facility List", else → "Operational Dashboard" -->
+                <a href="admin_manage_facilities.html" class="back-link">← Return to Master Facility List</a>
+            </div>
+
+            <!-- ========== PAGE HEADER ========== -->
+            <div class="page-header">
+                <div>
+                    <!-- PHP: htmlspecialchars($fac['facility_name']) -->
+                    <h1 class="page-header__title">Brgy. Tibanga Health Center</h1>
+                    <p class="page-header__subtitle">
+                        <!-- PHP: htmlspecialchars($fac['barangay']) | $fid -->
+                        Brgy. Tibanga | Iligan City | <span class="lgu-fid">LGU-FID: 1</span>
+                    </p>
+                </div>
+                <!-- PHP: if (isset($_GET['msg'])) -->
+                <div class="flash-success">✓ Configuration Synchronized</div>
+            </div>
+
+            <!-- ========== TWO-COLUMN LAYOUT ========== -->
+            <div class="layout-grid">
+
+                <!-- ========== LEFT: FACILITY PROFILE ========== -->
+                <div class="config-card config-card--profile">
+                    <h3 class="card-title card-title--bordered">Facility Profile</h3>
+                    <!-- PHP: action="../actions/process_facility.php" -->
+                    <form action="#" method="POST">
+                        <!-- PHP: hidden facility_id -->
+                        <input type="hidden" name="facility_id" value="1">
+
+                        <label class="form-label">Official Designation</label>
+                        <input type="text" name="facility_name" class="form-input form-input--mb20"
+                            value="Brgy. Tibanga Health Center">
+
+                        <label class="form-label">Purok / Street Address</label>
+                        <input type="text" name="address" class="form-input form-input--mb20"
+                            value="" placeholder="e.g. Purok 4, Near Brgy Hall">
+
+                        <label class="form-label">Station Contact No.</label>
+                        <input type="text" name="contact_no" class="form-input form-input--mb20"
+                            value="(063) 221-1234">
+
+                        <label class="form-label">Public Operating Hours</label>
+                        <input type="text" name="operating_hours" class="form-input form-input--mb30"
+                            value="8:00 AM - 5:00 PM" placeholder="e.g. 8:00 AM - 5:00 PM">
+
+                        <button type="submit" name="action" value="update" class="btn-primary btn-primary--full">
+                            Commit Profile Updates
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ========== RIGHT: SERVICES ========== -->
+                <div class="services-column">
+
+                    <!-- ===== Authorize Services panel ===== -->
+                    <div class="config-card config-card--auth">
+                        <div class="auth-row">
+                            <div>
+                                <h3 class="card-title">Authorize Medical Services</h3>
+                                <p class="card-subtitle">Activate global city health services for this specific center.</p>
+                            </div>
+                            <!-- PHP: action="../actions/process_assignment.php" -->
+                            <form action="#" method="POST" class="auth-row__form">
+                                <input type="hidden" name="facility_id" value="1">
+                                <select name="service_id" required class="form-input form-input--inline">
+                                    <option value="">-- Select Service --</option>
+                                    <!-- PHP: list of unlinked services -->
+                                    <option value="2">Immunization</option>
+                                    <option value="3">General Checkup</option>
+                                </select>
+                                <button type="submit" name="add_service" class="btn-success">+ Link Service</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- ===== Linked services table ===== -->
+                    <div class="config-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr class="data-table__head-row">
+                                    <th class="data-table__th data-table__th--first">Medical Service & Status</th>
+                                    <th class="data-table__th">Active Days & Quotas</th>
+                                    <th class="data-table__th data-table__th--last">Management</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- PHP: while ($l = pg_fetch_assoc($linked)): ... -->
+
+                                <!-- Sample row 1 (online) + its config drawer -->
+                                <tr class="data-table__row">
+                                    <td class="data-table__td data-table__td--first">
+                                        <strong class="svc-name">Prenatal Consultation</strong><br>
+                                        <div class="svc-status">
+                                            <span class="status-dot status-dot--online"></span>
+                                            <span class="status-label status-label--online">ONLINE</span>
+                                        </div>
+                                    </td>
+                                    <td class="data-table__td">
+                                        <div class="quota-info">
+                                            <div class="quota-info__days">📅 <span class="quota-info__days-text">Mon, Wed, Fri</span></div>
+                                            <div class="quota-info__slots">
+                                                <span>🌅 AM: <b>20</b></span>
+                                                <span>🌇 PM: <b>15</b></span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="data-table__td data-table__td--last">
+                                        <button onclick="toggleConfig(1)" class="btn-configure">Configure</button>
+                                        <a href="#" class="link-danger">Disable</a>
+                                    </td>
+                                </tr>
+
+                                <tr id="config_1" class="config-drawer">
+                                    <td colspan="3" class="config-drawer__td">
+                                        <!-- PHP: action="../actions/process_facility_service.php" -->
+                                        <form method="POST" action="#">
+                                            <input type="hidden" name="facility_service_id" value="1">
+                                            <div class="config-drawer__grid">
+                                                <div>
+                                                    <label class="form-label form-label--accent">Operational Schedule</label>
+                                                    <div class="day-grid">
+                                                        <!-- PHP: foreach week as day -->
+                                                        <label class="day-check"><input type="checkbox" name="days[]" value="Monday" checked> Monday</label>
+                                                        <label class="day-check"><input type="checkbox" name="days[]" value="Tuesday"> Tuesday</label>
+                                                        <label class="day-check"><input type="checkbox" name="days[]" value="Wednesday" checked> Wednesday</label>
+                                                        <label class="day-check"><input type="checkbox" name="days[]" value="Thursday"> Thursday</label>
+                                                        <label class="day-check"><input type="checkbox" name="days[]" value="Friday" checked> Friday</label>
+                                                        <label class="day-check"><input type="checkbox" name="days[]" value="Saturday"> Saturday</label>
+                                                        <label class="day-check"><input type="checkbox" name="days[]" value="Sunday"> Sunday</label>
+                                                    </div>
+                                                    <div class="quota-block">
+                                                        <label class="form-label form-label--accent">Booking Quotas</label>
+                                                        <div class="quota-block__grid">
+                                                            <div class="quota-block__col">
+                                                                <small class="quota-block__hint">AM Slots</small>
+                                                                <input type="number" name="morning_quota" class="form-input" value="20">
+                                                            </div>
+                                                            <div class="quota-block__col">
+                                                                <small class="quota-block__hint">PM Slots</small>
+                                                                <input type="number" name="afternoon_quota" class="form-input" value="15">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <label class="form-label form-label--accent">Patient Instructions / Requirements</label>
+                                                    <textarea name="service_requirements" class="form-input textarea-tall"
+                                                        placeholder="List specific documents or prep instructions here...">Please bring valid ID and prenatal record book.</textarea>
+                                                    <div class="config-drawer__actions">
+                                                        <button type="submit" name="update_service_config" class="btn-save-config">
+                                                            Save Service Configuration
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </td>
+                                </tr>
+
+                                <!-- Sample row 2 (offline) -->
+                                <tr class="data-table__row">
+                                    <td class="data-table__td data-table__td--first">
+                                        <strong class="svc-name">Family Planning</strong><br>
+                                        <div class="svc-status">
+                                            <span class="status-dot status-dot--offline"></span>
+                                            <span class="status-label status-label--offline">OFFLINE</span>
+                                        </div>
+                                    </td>
+                                    <td class="data-table__td">
+                                        <div class="quota-info">
+                                            <div class="quota-info__days">📅 <span class="quota-info__days-text">Schedule not set</span></div>
+                                            <div class="quota-info__slots">
+                                                <span>🌅 AM: <b>0</b></span>
+                                                <span>🌇 PM: <b>0</b></span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="data-table__td data-table__td--last">
+                                        <button onclick="toggleConfig(2)" class="btn-configure">Configure</button>
+                                        <a href="#" class="link-success">Enable</a>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+<script>
+    function toggleConfig(id) {
+        const row = document.getElementById('config_' + id);
+        row.style.display = (row.style.display === 'none' || row.style.display === '') ? 'table-row' : 'none';
+    }
+
+    // Sidebar toggle
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const mainContent = document.getElementById('mainContent');
+
+    sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('sidebar--open');
+        overlay.classList.toggle('sidebar-overlay--visible');
+        mainContent.classList.toggle('main-content--shifted');
+    });
+
+    overlay.addEventListener('click', () => {
+        sidebar.classList.remove('sidebar--open');
+        overlay.classList.remove('sidebar-overlay--visible');
+        mainContent.classList.remove('main-content--shifted');
+    });
+
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+    if (link.href === window.location.href) link.classList.add('active');
+});
+</script>
+
+</body>
+</html>

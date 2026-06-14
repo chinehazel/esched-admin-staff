@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Trail | LGU Iligan e-Sched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin_audit_logs.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">SUPERADMIN</span>
+                    <span class="expanded-label">SUPERADMIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <div class="hero-left">
+                    <h1 class="hero-title">System Audit Trail</h1>
+                    <p class="hero-subtitle">Security logging and <strong>administrative accountability record</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png" alt="CHO Logo">
+                <span>LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Close">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="admin_dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="admin_manage_users.html" class="sidebar-link">Manage Users</a>
+        <a href="admin_manage_facilities.html" class="sidebar-link">Manage Facilities</a>
+        <a href="admin_manage_services.html" class="sidebar-link">Manage Services</a>
+        <a href="employee_registry.html" class="sidebar-link">Employee Registry</a>
+        <a href="admin_audit_logs.html" class="sidebar-link active">Audit Logs</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <form method="GET" action="#" class="filter-row">
+        <div class="search-bar">
+            <span class="search-bar__icon">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+            </span>
+            <input type="text" name="search" placeholder="Search by Username or Action..." class="input-search">
+            <select name="type" class="select-filter">
+                <option value="">All Action Types</option>
+                <option value="USER_MGMT">User Management</option>
+                <option value="FACILITY_CONFIG">Facility Configuration</option>
+                <option value="SECURITY">Security/Login</option>
+                <option value="CLINICAL">Clinical Operations</option>
+            </select>
+            <button type="submit" class="btn-filter">Apply</button>
+            <a href="admin_audit_logs.html" class="btn-reset" title="Reset filters">
+                <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4a8 8 0 1 0 7.74 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </a>
+        </div>
+        <button type="button" onclick="window.print()" class="btn-export">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Export Audit Log
+        </button>
+    </form>
+
+    <div class="table-wrap">
+        <table class="audit-table">
+            <thead>
+                <tr>
+                    <th class="col-time">Timestamp</th>
+                    <th class="col-user">User Identity</th>
+                    <th class="col-category">Action Category</th>
+                    <th class="col-desc">Activity Description</th>
+                    <th class="col-ip">Network ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="ts-date">May 06, 2026</div>
+                        <div class="ts-time">02:14:22 PM</div>
+                    </td>
+                    <td>
+                        <div class="user-name">superadmin</div>
+                        <div class="user-role">Admin</div>
+                    </td>
+                    <td><span class="badge badge--security">Security</span></td>
+                    <td class="td-description">Successful login from administrator account.</td>
+                    <td><code class="ip-code">192.168.1.45</code></td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="ts-date">May 06, 2026</div>
+                        <div class="ts-time">01:48:09 PM</div>
+                    </td>
+                    <td>
+                        <div class="user-name">jdelacruz</div>
+                        <div class="user-role">BHC Staff</div>
+                    </td>
+                    <td><span class="badge badge--user">User Mgmt</span></td>
+                    <td class="td-description">Updated profile for employee: Maria Santos (ID: 14)</td>
+                    <td><code class="ip-code">192.168.1.78</code></td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="ts-date">May 06, 2026</div>
+                        <div class="ts-time">11:02:17 AM</div>
+                    </td>
+                    <td>
+                        <div class="user-name">superadmin</div>
+                        <div class="user-role">Admin</div>
+                    </td>
+                    <td><span class="badge badge--facility">Facility Config</span></td>
+                    <td class="td-description">Linked service "Prenatal Consultation" to Brgy. Tibanga Health Center.</td>
+                    <td><code class="ip-code">192.168.1.45</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="footer-note">
+        Only the most recent 100 logs are displayed. For older archives, contact the MIS Database Administrator.
+    </p>
+
+</div>
+
+<script>
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen = sidebar.classList.toggle('open');
+    ov.style.display = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none' : 'flex';
+}
+window.addEventListener('scroll', () => {
+    document.querySelector('.nav-hamburger')?.classList.toggle('scrolled', window.scrollY > 80);
+});
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+});
+</script>
+
+</body>
+</html>

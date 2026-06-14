@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registry | LGU Iligan e-Sched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="employee_registry.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">SUPERADMIN</span>
+                    <span class="expanded-label">SUPERADMIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <div class="hero-left">
+                    <h1 class="hero-title">Employee Master Registry</h1>
+                    <p class="hero-subtitle">Official personnel records and <strong>clinical specializations</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png" alt="CHO Logo">
+                <span>LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Close">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="admin_dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="admin_manage_users.html" class="sidebar-link">Manage Users</a>
+        <a href="admin_manage_facilities.html" class="sidebar-link">Manage Facilities</a>
+        <a href="admin_manage_services.html" class="sidebar-link">Manage Services</a>
+        <a href="employee_registry.html" class="sidebar-link">Employee Registry</a>
+        <a href="admin_audit_logs.html" class="sidebar-link active">Audit Logs</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <div class="action-row">
+        <div class="search-bar">
+            <span class="search-bar__icon">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+            </span>
+            <input type="text" id="registrySearch" onkeyup="filterRegistry()"
+                placeholder="Filter by ID Number or Employee Name..." class="input-search">
+            <span class="search-bar__count">Total Records: 24</span>
+        </div>
+        <button onclick="openModal('addEmpModal')" class="btn-register">+ Register New Employee</button>
+    </div>
+
+    <div class="table-wrap">
+        <table class="employees-table">
+            <thead>
+                <tr>
+                    <th class="col-id">ID Number</th>
+                    <th class="col-name">Personnel Name</th>
+                    <th class="col-spec">Specialization</th>
+                    <th class="col-status">Status</th>
+                    <th class="col-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Doctor (active) -->
+                <tr>
+                    <td><code class="emp-id-code">A4F2-9K1B</code></td>
+                    <td>
+                        <div class="emp-name">Santos, Maria</div>
+                        <div class="emp-contact">+63 917 123 4567</div>
+                    </td>
+                    <td><span class="spec-badge spec-badge--doctor">Doctor</span></td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td>
+                        <button class="btn-edit-row" onclick="openEditModal({employee_id:1,employee_no:'A4F2-9K1B',fname:'Maria',lname:'Santos',contact_no:'+63 917 123 4567',specialization:'Doctor',service_ids:'1,2'})">
+                            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            Edit Profile
+                        </button>
+                        <button class="btn-icon btn-icon--deactivate" onclick="confirmDeactivate('A4F2-9K1B')" title="Deactivate">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Nurse (active) -->
+                <tr>
+                    <td><code class="emp-id-code">B8X1-3M5Z</code></td>
+                    <td>
+                        <div class="emp-name">Cruz, Juan</div>
+                        <div class="emp-contact">+63 918 765 4321</div>
+                    </td>
+                    <td><span class="spec-badge spec-badge--nurse">Nurse</span></td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td>
+                        <button class="btn-edit-row" onclick="openEditModal({employee_id:2,employee_no:'B8X1-3M5Z',fname:'Juan',lname:'Cruz',contact_no:'+63 918 765 4321',specialization:'Nurse',service_ids:''})">
+                            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            Edit Profile
+                        </button>
+                        <button class="btn-icon btn-icon--deactivate" onclick="confirmDeactivate('B8X1-3M5Z')" title="Deactivate">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- BHC Staff (inactive) -->
+                <tr class="row-inactive">
+                    <td><code class="emp-id-code">C9M2-7L4P</code></td>
+                    <td>
+                        <div class="emp-name">Dela Cruz, Jose</div>
+                        <div class="emp-contact emp-contact--missing">No Contact Info</div>
+                    </td>
+                    <td><span class="spec-badge spec-badge--staff">BHC Staff</span></td>
+                    <td><span class="status-badge status-inactive">Inactive</span></td>
+                    <td>
+                        <button class="btn-edit-row" onclick="openEditModal({employee_id:3,employee_no:'C9M2-7L4P',fname:'Jose',lname:'Dela Cruz',contact_no:'',specialization:'BHC Staff',service_ids:''})">
+                            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            Edit Profile
+                        </button>
+                        <button class="btn-icon btn-icon--activate" onclick="confirmActivate('C9M2-7L4P')" title="Activate">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ========== ADD EMPLOYEE MODAL ========== -->
+<div id="addEmpModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>New Employee Record</h3>
+            <span onclick="closeModal('addEmpModal')" class="modal-close">&times;</span>
+        </div>
+        <form method="POST" class="modal-body">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="fname" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="lname" class="form-input" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Middle Name (Optional)</label>
+                <input type="text" name="mname" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Contact Number</label>
+                <input type="text" name="contact" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Employee Type / Specialization</label>
+                <select name="specialization" class="form-input" required onchange="toggleCredentials(this)">
+                    <option value="BHC Staff">BHC Staff</option>
+                    <option value="Doctor">Doctor (Physician)</option>
+                    <option value="Nurse">Nurse</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+
+            <div class="credentials-section">
+                <label class="form-label form-label--accent">Authorized Medical Services</label>
+                <div class="credentials-section__grid">
+                    <label class="credential-check">
+                        <input type="checkbox" name="services[]" value="1" class="svc-check">
+                        Prenatal Consultation
+                    </label>
+                    <label class="credential-check">
+                        <input type="checkbox" name="services[]" value="2" class="svc-check">
+                        Immunization
+                    </label>
+                    <label class="credential-check">
+                        <input type="checkbox" name="services[]" value="3" class="svc-check">
+                        General Checkup
+                    </label>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" name="add_employee" class="btn-save">Commit Record</button>
+                <button type="button" onclick="closeModal('addEmpModal')" class="btn-cancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========== EDIT EMPLOYEE MODAL ========== -->
+<div id="editEmpModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Update Personnel Profile</h3>
+            <span onclick="closeModal('editEmpModal')" class="modal-close">&times;</span>
+        </div>
+        <form method="POST" class="modal-body">
+            <input type="hidden" name="employee_id" id="edit_id">
+
+            <div class="form-group">
+                <label class="form-label">Employee ID (Permanent)</label>
+                <input type="text" id="edit_no" disabled class="form-input form-input--readonly">
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="fname" id="edit_fname" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="lname" id="edit_lname" class="form-input" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Contact Info</label>
+                <input type="text" name="contact" id="edit_contact" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Specialization</label>
+                <select name="specialization" id="edit_spec" class="form-input" required onchange="toggleCredentials(this)">
+                    <option value="BHC Staff">BHC Staff</option>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Nurse">Nurse</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+
+            <div class="credentials-section">
+                <label class="form-label form-label--accent">Sync Authorized Credentials</label>
+                <div class="credentials-section__grid">
+                    <label class="credential-check">
+                        <input type="checkbox" name="services[]" value="1" class="svc-check">
+                        Prenatal Consultation
+                    </label>
+                    <label class="credential-check">
+                        <input type="checkbox" name="services[]" value="2" class="svc-check">
+                        Immunization
+                    </label>
+                    <label class="credential-check">
+                        <input type="checkbox" name="services[]" value="3" class="svc-check">
+                        General Checkup
+                    </label>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" name="edit_employee" class="btn-save">Update Profile</button>
+                <button type="button" onclick="closeModal('editEmpModal')" class="btn-cancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+function toggleCredentials(select) {
+    const section = select.closest('form').querySelector('.credentials-section');
+    section.style.display = (select.value === 'Doctor') ? 'block' : 'none';
+    if (select.value !== 'Doctor') section.querySelectorAll('.svc-check').forEach(c => c.checked = false);
+}
+
+function openEditModal(emp) {
+    document.getElementById('edit_id').value = emp.employee_id;
+    document.getElementById('edit_no').value = emp.employee_no;
+    document.getElementById('edit_fname').value = emp.fname;
+    document.getElementById('edit_lname').value = emp.lname;
+    document.getElementById('edit_contact').value = emp.contact_no || "";
+    const specSel = document.getElementById('edit_spec');
+    specSel.value = emp.specialization;
+    toggleCredentials(specSel);
+
+    const modal = document.getElementById('editEmpModal');
+    modal.querySelectorAll('.svc-check').forEach(c => c.checked = false);
+    if (emp.service_ids) {
+        emp.service_ids.split(',').forEach(id => {
+            const cb = modal.querySelector(`.svc-check[value="${id}"]`);
+            if (cb) cb.checked = true;
+        });
+    }
+    openModal('editEmpModal');
+}
+
+function confirmDeactivate(empId) {
+    if (confirm(`Deactivate employee ${empId}?`)) alert('(Demo) Deactivated.');
+}
+function confirmActivate(empId) {
+    if (confirm(`Activate employee ${empId}?`)) alert('(Demo) Activated.');
+}
+
+function filterRegistry() {
+    const filter = document.getElementById('registrySearch').value.toUpperCase();
+    const rows = document.querySelector(".employees-table tbody").rows;
+    for (let row of rows) {
+        const text = row.cells[0].textContent + " " + row.cells[1].textContent;
+        row.style.display = text.toUpperCase().includes(filter) ? "" : "none";
+    }
+}
+
+window.addEventListener('click', e => {
+    ['addEmpModal','editEmpModal'].forEach(id => {
+        if (e.target.id === id) closeModal(id);
+    });
+});
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen = sidebar.classList.toggle('open');
+    ov.style.display = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none' : 'flex';
+}
+window.addEventListener('scroll', () => {
+    document.querySelector('.nav-hamburger')?.classList.toggle('scrolled', window.scrollY > 80);
+});
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+});
+</script>
+
+</body>
+</html>

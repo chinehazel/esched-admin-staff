@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facility Management | LGU Iligan e-Sched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin_manage_facilities.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">SUPERADMIN</span>
+                    <span class="expanded-label">SUPERADMIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <div class="hero-left">
+                    <h1 class="hero-title">Facility Management Hub</h1>
+                    <p class="hero-subtitle">Network oversight of <strong>Iligan City Health Centers</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png" alt="CHO Logo">
+                <span>LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Close">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="admin_dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="admin_manage_users.html" class="sidebar-link">Manage Users</a>
+        <a href="admin_manage_facilities.html" class="sidebar-link">Manage Facilities</a>
+        <a href="admin_manage_services.html" class="sidebar-link">Manage Services</a>
+        <a href="employee_registry.html" class="sidebar-link">Employee Registry</a>
+        <a href="admin_audit_logs.html" class="sidebar-link active">Audit Logs</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <div class="action-row">
+        <div class="search-bar">
+            <span class="search-bar__icon">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+            </span>
+            <input type="text" id="facilitySearch" onkeyup="filterFacilities()"
+                placeholder="Search by Center Name or Barangay..." class="input-search">
+            <span class="search-bar__count">Registered Hubs: 12</span>
+        </div>
+        <button onclick="openModal('regModal')" class="btn-register">+ Register New Facility</button>
+    </div>
+
+    <div class="table-wrap">
+        <table class="facilities-table">
+            <thead>
+                <tr>
+                    <th class="col-name">Facility Name</th>
+                    <th class="col-barangay">Barangay Location</th>
+                    <th class="col-center">Rooms</th>
+                    <th class="col-center">Personnel</th>
+                    <th class="col-status">Status</th>
+                    <th class="col-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="facilityTableBody">
+                <!-- Active row -->
+                <tr>
+                    <td><span class="facility-name">Brgy. Tibanga Health Center</span></td>
+                    <td><span class="barangay-name">Tibanga</span></td>
+                    <td class="td-center"><span class="count-pill">5</span></td>
+                    <td class="td-center"><span class="count-pill">8</span></td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td>
+                        <a href="facility_details.html?id=1" class="btn-manage">
+                            <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98 0-.34-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65A.488.488 0 0 0 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.566.566 0 0 0-.18-.03c-.17 0-.34.09-.43.25l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98 0 .33.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46a.5.5 0 0 0 .61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.06.02.12.03.18.03.17 0 .34-.09.43-.25l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z"/></svg>
+                            Manage Hub
+                        </a>
+                        <button class="btn-icon btn-icon--deactivate" onclick="confirmDeactivate('Brgy. Tibanga')" title="Deactivate">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Active row -->
+                <tr>
+                    <td><span class="facility-name">Brgy. Pala-o Health Center</span></td>
+                    <td><span class="barangay-name">Pala-o</span></td>
+                    <td class="td-center"><span class="count-pill">3</span></td>
+                    <td class="td-center"><span class="count-pill">6</span></td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td>
+                        <a href="facility_details.html?id=2" class="btn-manage">
+                            <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98 0-.34-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65A.488.488 0 0 0 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.566.566 0 0 0-.18-.03c-.17 0-.34.09-.43.25l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98 0 .33.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46a.5.5 0 0 0 .61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.06.02.12.03.18.03.17 0 .34-.09.43-.25l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z"/></svg>
+                            Manage Hub
+                        </a>
+                        <button class="btn-icon btn-icon--deactivate" onclick="confirmDeactivate('Brgy. Pala-o')" title="Deactivate">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Inactive row -->
+                <tr class="row-inactive">
+                    <td><span class="facility-name">Brgy. Suarez Sub-Station</span></td>
+                    <td><span class="barangay-name">Suarez</span></td>
+                    <td class="td-center"><span class="count-pill">2</span></td>
+                    <td class="td-center"><span class="count-pill">3</span></td>
+                    <td><span class="status-badge status-inactive">Inactive</span></td>
+                    <td>
+                        <a href="facility_details.html?id=3" class="btn-manage">
+                            <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98 0-.34-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65A.488.488 0 0 0 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.566.566 0 0 0-.18-.03c-.17 0-.34.09-.43.25l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98 0 .33.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46a.5.5 0 0 0 .61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.06.02.12.03.18.03.17 0 .34-.09.43-.25l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z"/></svg>
+                            Manage Hub
+                        </a>
+                        <button class="btn-icon btn-icon--activate" onclick="confirmActivate('Brgy. Suarez')" title="Activate">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ========== REGISTER FACILITY MODAL ========== -->
+<div id="regModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Register Health Center</h3>
+            <span onclick="closeModal('regModal')" class="modal-close">&times;</span>
+        </div>
+        <form action="#" method="POST" class="modal-body">
+
+            <div class="form-group">
+                <label class="form-label">Facility Name</label>
+                <input type="text" name="facility_name" placeholder="e.g. Brgy. Tibanga Health Center" required class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Local Barangay</label>
+                <input type="text" name="barangay" placeholder="Enter barangay name" required class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">City / Jurisdiction</label>
+                <input type="text" name="city" value="Iligan City" readonly class="form-input form-input--readonly">
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" name="action" value="add" class="btn-save">Initialize Hub</button>
+                <button type="button" onclick="closeModal('regModal')" class="btn-cancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+function filterFacilities() {
+    const filter = document.getElementById('facilitySearch').value.toUpperCase();
+    const rows = document.getElementById('facilityTableBody').rows;
+    for (let row of rows) {
+        const name = row.cells[0].textContent;
+        const brgy = row.cells[1].textContent;
+        row.style.display = (name + ' ' + brgy).toUpperCase().includes(filter) ? '' : 'none';
+    }
+}
+
+function confirmDeactivate(name) {
+    if (confirm(`Deactivate ${name}?`)) alert('(Demo) Deactivated.');
+}
+function confirmActivate(name) {
+    if (confirm(`Activate ${name}?`)) alert('(Demo) Activated.');
+}
+
+window.addEventListener('click', e => {
+    if (e.target.id === 'regModal') closeModal('regModal');
+});
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen = sidebar.classList.toggle('open');
+    ov.style.display = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none' : 'flex';
+}
+window.addEventListener('scroll', () => {
+    document.querySelector('.nav-hamburger')?.classList.toggle('scrolled', window.scrollY > 80);
+});
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+});
+</script>
+
+</body>
+</html>

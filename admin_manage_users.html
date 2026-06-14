@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Management | LGU Iligan e-Sched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin_manage_users.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">SUPERADMIN</span>
+                    <span class="expanded-label">SUPERADMIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <div class="hero-left">
+                    <h1 class="hero-title">Account Management</h1>
+                    <p class="hero-subtitle">Link clinical identities to <strong>system credentials</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png" alt="CHO Logo">
+                <span>LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Close">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="admin_dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="admin_manage_users.html" class="sidebar-link">Manage Users</a>
+        <a href="admin_manage_facilities.html" class="sidebar-link">Manage Facilities</a>
+        <a href="admin_manage_services.html" class="sidebar-link">Manage Services</a>
+        <a href="employee_registry.html" class="sidebar-link">Employee Registry</a>
+        <a href="admin_audit_logs.html" class="sidebar-link active">Audit Logs</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <div class="action-row">
+        <button onclick="openModal('registerUserModal')" class="btn-register">+ Register New Staff</button>
+    </div>
+
+    <div class="table-wrap">
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th class="col-username">Username</th>
+                    <th class="col-role">System Role</th>
+                    <th class="col-facility">Facility Assignment</th>
+                    <th class="col-employee">Employee Link</th>
+                    <th class="col-status">Status</th>
+                    <th class="col-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row: superadmin -->
+                <tr>
+                    <td><span class="user-name">superadmin</span></td>
+                    <td><span class="role-badge role-badge--admin">Admin</span></td>
+                    <td><span class="facility-global">Global</span></td>
+                    <td>
+                        <code class="emp-code">A4F2-9K1B</code>
+                        <div class="emp-name">Cruz, Juan</div>
+                    </td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td><span class="primary-admin-tag">Primary Admin</span></td>
+                </tr>
+
+                <!-- Row: dr_santos -->
+                <tr>
+                    <td><span class="user-name">dr_santos</span></td>
+                    <td><span class="role-badge role-badge--doctor">Doctor</span></td>
+                    <td><span class="facility-text">Brgy. Tibanga Health Center</span></td>
+                    <td>
+                        <code class="emp-code">B8X1-3M5Z</code>
+                        <div class="emp-name">Santos, Maria</div>
+                    </td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td>
+                        <button class="btn-icon btn-icon--edit" onclick="openEditModal({user_id:1,username:'dr_santos',role:'Doctor',facility_id:1,employee_id:null})" title="Edit">
+                            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                        </button>
+                        <button class="btn-icon btn-icon--reset" onclick="confirmReset('dr_santos')" title="Reset Password">
+                            <svg viewBox="0 0 24 24"><path d="M12.65 10A6 6 0 0 0 1 12a6 6 0 0 0 11.65 2H17v4h4v-4h2v-4H12.65zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+                        </button>
+                        <button class="btn-icon btn-icon--toggle" onclick="confirmToggle('dr_santos')" title="Toggle Status">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Row: jdelacruz -->
+                <tr>
+                    <td><span class="user-name">jdelacruz</span></td>
+                    <td><span class="role-badge role-badge--staff">BHC Staff</span></td>
+                    <td><span class="facility-text">Brgy. Pala-o Health Center</span></td>
+                    <td><span class="emp-unlinked">Unlinked</span></td>
+                    <td><span class="status-badge status-disabled">Disabled</span></td>
+                    <td>
+                        <button class="btn-icon btn-icon--edit" onclick="openEditModal({user_id:2,username:'jdelacruz',role:'BHC Staff',facility_id:2,employee_id:null})" title="Edit">
+                            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                        </button>
+                        <button class="btn-icon btn-icon--reset" onclick="confirmReset('jdelacruz')" title="Reset Password">
+                            <svg viewBox="0 0 24 24"><path d="M12.65 10A6 6 0 0 0 1 12a6 6 0 0 0 11.65 2H17v4h4v-4h2v-4H12.65zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+                        </button>
+                        <button class="btn-icon btn-icon--toggle" onclick="confirmToggle('jdelacruz')" title="Toggle Status">
+                            <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.42-5.41L6.17 5.17A9 9 0 1 0 21 12a8.94 8.94 0 0 0-3.17-6.83z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ========== REGISTER USER MODAL ========== -->
+<div id="registerUserModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Register Personnel</h3>
+            <span onclick="closeModal('registerUserModal')" class="modal-close">&times;</span>
+        </div>
+        <form action="#" method="POST" class="modal-body">
+
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-input" required placeholder="e.g. juan_delacruz">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Temporary Password</label>
+                <input type="password" name="password" class="form-input" required placeholder="Default credentials">
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <select name="role" class="form-input" required>
+                        <option value="BHC Staff">BHC Staff</option>
+                        <option value="Doctor">Doctor</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Facility</label>
+                    <select name="facility_id" class="form-input" required>
+                        <option value="">-- Select --</option>
+                        <option value="1">Brgy. Tibanga Health Center</option>
+                        <option value="2">Brgy. Pala-o Health Center</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Link to Identity Profile</label>
+                <select name="employee_id" class="form-input" required>
+                    <option value="">-- Choose Employee --</option>
+                    <option value="1">Cruz, Juan (A4F2-9K1B)</option>
+                    <option value="2">Santos, Maria (B8X1-3M5Z)</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="btn-save">Create Account</button>
+                <button type="button" onclick="closeModal('registerUserModal')" class="btn-cancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========== EDIT USER MODAL ========== -->
+<div id="editUserModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Account Settings</h3>
+            <span onclick="closeModal('editUserModal')" class="modal-close">&times;</span>
+        </div>
+        <form action="#" method="POST" class="modal-body">
+            <input type="hidden" name="user_id" id="edit_user_id">
+            <input type="hidden" name="action" value="update">
+
+            <div class="form-group">
+                <label class="form-label">Username (Read-Only)</label>
+                <input type="text" id="edit_username" class="form-input form-input--readonly" disabled>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <select name="role" id="edit_role" class="form-input" required>
+                        <option value="Admin">Admin</option>
+                        <option value="BHC Staff">BHC Staff</option>
+                        <option value="Doctor">Doctor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Facility</label>
+                    <select name="facility_id" id="edit_facility" class="form-input">
+                        <option value="">-- Global --</option>
+                        <option value="1">Brgy. Tibanga Health Center</option>
+                        <option value="2">Brgy. Pala-o Health Center</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    Identity Link
+                    <span id="lock-note" class="lock-note">🔒 LOCKED</span>
+                </label>
+                <select name="employee_id" id="edit_employee_id" class="form-input">
+                    <option value="">-- No Link --</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="btn-save">Update Account</button>
+                <button type="button" onclick="closeModal('editUserModal')" class="btn-cancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+const allEmployeesMap = {};
+
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+function openEditModal(user) {
+    document.getElementById('edit_user_id').value = user.user_id;
+    document.getElementById('edit_username').value = user.username;
+    document.getElementById('edit_role').value = user.role;
+    document.getElementById('edit_facility').value = user.facility_id || "";
+
+    const empSelect = document.getElementById('edit_employee_id');
+    const lockNote = document.getElementById('lock-note');
+
+    const oldTemp = document.getElementById('temp-linked-opt');
+    if (oldTemp) oldTemp.remove();
+
+    if (user.employee_id) {
+        const emp = allEmployeesMap[user.employee_id];
+        const opt = document.createElement("option");
+        opt.id = "temp-linked-opt";
+        opt.value = emp.employee_id;
+        opt.text = `${emp.lname}, ${emp.fname} (${emp.employee_no})`;
+        opt.selected = true;
+        empSelect.add(opt);
+        empSelect.disabled = true;
+        empSelect.classList.add('form-input--readonly');
+        lockNote.style.display = "inline";
+    } else {
+        empSelect.disabled = false;
+        empSelect.classList.remove('form-input--readonly');
+        lockNote.style.display = "none";
+    }
+    openModal('editUserModal');
+}
+
+function confirmReset(username) {
+    if (confirm(`Reset password for "${username}"?`)) alert('(Demo) Password reset.');
+}
+function confirmToggle(username) {
+    if (confirm(`Toggle status for "${username}"?`)) alert('(Demo) Status toggled.');
+}
+
+window.addEventListener('click', e => {
+    ['registerUserModal','editUserModal'].forEach(id => {
+        if (e.target.id === id) closeModal(id);
+    });
+});
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen = sidebar.classList.toggle('open');
+    ov.style.display = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none' : 'flex';
+}
+window.addEventListener('scroll', () => {
+    document.querySelector('.nav-hamburger')?.classList.toggle('scrolled', window.scrollY > 80);
+});
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+});
+</script>
+
+</body>
+</html>
