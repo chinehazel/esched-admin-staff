@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barangay Tipanoy Health Center — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">BHC STAFF</span>
+                    <span class="expanded-label">BHC STAFF KEVIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <h1 class="hero-facility-name">Barangay Tipanoy Health Center</h1>
+            <p class="hero-subtitle">
+                Operations Control Center &nbsp;|&nbsp;
+                <span class="live-dot"></span>
+                <span id="sync-status">LIVE SYNC</span>
+            </p>
+        </div>
+
+        <div class="hero-stats" id="stats-container">
+            <div class="stat-card stat-green">
+                <div class="stat-number" id="stat-served">12</div>
+                <div class="stat-label">Total Served</div>
+            </div>
+            <div class="stat-card stat-amber">
+                <div class="stat-number" id="stat-active">3</div>
+                <div class="stat-label">Active Consultation</div>
+            </div>
+            <div class="stat-card stat-blue">
+                <div class="stat-number" id="stat-lobby">5</div>
+                <div class="stat-label">Patients in Lobby</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png" alt="CHO Logo">
+                <span>LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Close">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="#" target="_blank" class="sidebar-monitor">LIVE MONITOR</a>
+        <a href="dashboard.html" class="sidebar-link active">Dashboard</a>
+        <a href="checkin.html"   class="sidebar-link">Patient Check-in</a>
+        <a href="walkin_registration.html" class="sidebar-link">Walk-in Entry</a>
+        <a href="employee_list.html" class="sidebar-link">Employee List</a>
+        <a href="manage_rooms.html"  class="sidebar-link">Room Management</a>
+        <a href="analytics.html" class="sidebar-link">Analytics</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+    <div class="below-hero">
+
+        <!-- TABS -->
+        <div class="tabs-row">
+            <button class="tab-btn active" onclick="openTab(event,'reception')">Reception</button>
+            <button class="tab-btn" onclick="openTab(event,'triage')">Triage</button>
+            <button class="tab-btn" onclick="openTab(event,'queue')">Live Queue</button>
+            <button class="tab-btn" onclick="openTab(event,'history')">Outcome Summary</button>
+            <button class="tab-btn" onclick="openTab(event,'stations')">Clinical Stations</button>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content-panel">
+
+            <!-- RECEPTION -->
+            <div id="reception" class="tab-content active">
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-badge badge-blue">1</span>
+                        <h3 class="section-title">Incoming Appointments <span class="section-subtitle">(Not Yet Arrived)</span></h3>
+                    </div>
+                    <table>
+                        <thead><tr>
+                            <th>Ticket</th><th>Patient Name</th><th>Medical Service</th>
+                            <th>Time Slot</th><th>Status</th><th>Action</th>
+                        </tr></thead>
+                        <tbody id="incoming-container">
+                            <tr>
+                                <td>ONL-20260424-AAA1</td>
+                                <td>Juan dela Cruz</td>
+                                <td>General Consultation</td>
+                                <td>8:00 AM</td>
+                                <td><span class="badge-status incoming">INCOMING</span></td>
+                                <td><div class="action-cell"><button class="btn-primary">Check-in</button></div></td>
+                            </tr>
+                            <tr>
+                                <td>ONL-20260424-BBB2</td>
+                                <td>Maria Santos</td>
+                                <td>Dental</td>
+                                <td>9:00 AM</td>
+                                <td><span class="badge-status incoming">INCOMING</span></td>
+                                <td><div class="action-cell"><button class="btn-primary">Check-in</button></div></td>
+                            </tr>
+                            <tr>
+                                <td>ONL-20260424-CCC3</td>
+                                <td>Pedro Reyes</td>
+                                <td>Maternal Care</td>
+                                <td>10:00 AM</td>
+                                <td><span class="badge-status incoming">INCOMING</span></td>
+                                <td><div class="action-cell"><button class="btn-primary">Check-in</button></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TRIAGE -->
+            <div id="triage" class="tab-content">
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-badge badge-green">2</span>
+                        <h3 class="section-title">Triage Desk <span class="section-subtitle">(Awaiting Terminal Assignment)</span></h3>
+                    </div>
+                    <table>
+                        <thead><tr>
+                            <th>Ticket No.</th><th>Patient Name</th><th>Service Requested</th>
+                            <th>Arrival Time</th><th>Status</th><th>Action</th>
+                        </tr></thead>
+                        <tbody id="triage-container">
+                            <tr>
+                                <td>WLK-20260505-MCAR</td>
+                                <td>Ana Lee</td>
+                                <td>Dental</td>
+                                <td>10:29 AM</td>
+                                <td><span class="badge-status checkedin">CHECKED-IN</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <select class="action-select">
+                                            <option value="">Select Priority...</option>
+                                            <option>Normal</option>
+                                            <option>Priority (Senior / PWD)</option>
+                                            <option>Urgent</option>
+                                        </select>
+                                        <button class="btn-primary">Queue</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>WLK-20260505-34Z7</td>
+                                <td>Addison Rae</td>
+                                <td>OB-GYN</td>
+                                <td>10:30 AM</td>
+                                <td><span class="badge-status checkedin">CHECKED-IN</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <select class="action-select">
+                                            <option value="">Select Priority...</option>
+                                            <option>Normal</option>
+                                            <option>Priority (Senior / PWD)</option>
+                                            <option>Urgent</option>
+                                        </select>
+                                        <button class="btn-primary">Queue</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- LIVE QUEUE -->
+            <div id="queue" class="tab-content">
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-badge badge-purple">3</span>
+                        <h3 class="section-title">Live Queue Monitor <span class="section-subtitle">(Active Consultations)</span></h3>
+                    </div>
+                    <table>
+                        <thead><tr>
+                            <th>Queue No.</th><th>Patient Name</th><th>Service</th>
+                            <th>Assignment</th><th>Current State</th><th>Action</th>
+                        </tr></thead>
+                        <tbody id="monitor-container">
+                            <!-- Waiting: dropdown + CALL -->
+                            <tr>
+                                <td><strong>Q-001</strong> <span class="urgent-tag">Urgent</span></td>
+                                <td>Banque, China</td>
+                                <td>General Consultation</td>
+                                <td>—</td>
+                                <td><span class="badge-status waiting">WAITING</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <select class="action-select">
+                                            <option value="">— Assign Dr —</option>
+                                            <option>Dr. Ramos / Room 1</option>
+                                            <option>Dr. Cruz / Room 2</option>
+                                        </select>
+                                        <button class="btn-primary">Call</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- In-progress: Done only -->
+                            <tr>
+                                <td><strong>Q-002</strong></td>
+                                <td>Luz Fernandez</td>
+                                <td>General Consultation</td>
+                                <td>Room 1 — Dr. Ramos</td>
+                                <td><span class="badge-status active">IN PROGRESS</span></td>
+                                <td><div class="action-cell"><button class="btn-outline">Done</button></div></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q-003</strong></td>
+                                <td>Carlo Mendoza</td>
+                                <td>Dental</td>
+                                <td>Room 2 — Dr. Cruz</td>
+                                <td><span class="badge-status active">IN PROGRESS</span></td>
+                                <td><div class="action-cell"><button class="btn-outline">Done</button></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- OUTCOME SUMMARY -->
+            <div id="history" class="tab-content">
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-badge badge-gray">4</span>
+                        <h3 class="section-title">Outcome Summary <span class="section-subtitle">(Today's Performance)</span></h3>
+                    </div>
+                    <table>
+                        <thead><tr>
+                            <th>Queue No.</th><th>Patient Name</th><th>Service</th>
+                            <th>Result</th><th>Completion Time</th>
+                        </tr></thead>
+                        <tbody id="history-container">
+                            <tr>
+                                <td>Q-001</td><td>Luz Fernandez</td><td>General Consultation</td>
+                                <td><span class="badge-status done">SERVED</span></td><td>8:42 AM</td>
+                            </tr>
+                            <tr>
+                                <td>Q-002</td><td>Carlo Mendoza</td><td>Dental</td>
+                                <td><span class="badge-status done">SERVED</span></td><td>9:10 AM</td>
+                            </tr>
+                            <tr>
+                                <td>Q-003</td><td>Rosa Villanueva</td><td>Maternal Care</td>
+                                <td><span class="badge-status noshow">NO SHOW</span></td><td>9:30 AM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CLINICAL STATIONS -->
+            <div id="stations" class="tab-content">
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-badge badge-blue">5</span>
+                        <h3 class="section-title">Clinical Stations <span class="section-subtitle">(Room &amp; Doctor Status)</span></h3>
+                    </div>
+                    <table>
+                        <thead><tr>
+                            <th>Terminal</th><th>Room Name</th><th>Physician</th>
+                            <th>Status</th><th>Active Session</th>
+                        </tr></thead>
+                        <tbody id="stations-container">
+                            <tr>
+                                <td><span class="terminal-pill">Station T-01</span></td>
+                                <td><strong>253</strong></td>
+                                <td>Dr. Shane Maghinay</td>
+                                <td><div class="station-status"><span class="station-dot ready"></span>READY</div></td>
+                                <td class="session-text">No active session</td>
+                            </tr>
+                            <tr>
+                                <td><span class="terminal-pill">Station T-02</span></td>
+                                <td><strong>253</strong></td>
+                                <td>Dr. Neil Test Gomez</td>
+                                <td><div class="station-status"><span class="station-dot ready"></span>READY</div></td>
+                                <td class="session-text">No active session</td>
+                    
+                            </tr>
+                            <tr>
+                                <td><span class="terminal-pill terminal-pill-vacant">Station —</span></td>
+                                <td><strong>Pediatrics Room 1</strong></td>
+                                <td class="session-text" style="font-style:italic;">—</td>
+                                <td><div class="station-status vacant"><span class="station-dot vacant"></span>VACANT</div></td>
+                                <td class="session-text">No active session</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div><!-- end content-panel -->
+    </div><!-- end below-hero -->
+</div><!-- end dashboard-wrapper -->
+
+<!-- ══════════════════════════════
+     STATION MODAL
+══════════════════════════════ -->
+<div id="stationModal" class="modal-overlay" style="display:none;" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-header-label">Clinical Station</div>
+            <div class="modal-station-no" id="modal_station_no">STATION T-01</div>
+            <div class="modal-room-name" id="modal_room_name">Room 253</div>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-info-row">
+                <div class="modal-info-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a237e" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div>
+                    <div class="modal-info-label">Physician on Duty</div>
+                    <div class="modal-info-value" id="modal_dr_name">Dr. Shane Maghinay</div>
+                </div>
+            </div>
+
+            <!-- Serving state -->
+            <div id="serving_section" style="display:none;">
+                <div class="modal-serving">
+                    <div>
+                        <div class="modal-serving-label">Now Serving</div>
+                        <div class="modal-serving-ticket" id="modal_ticket_no">Q-001</div>
+                    </div>
+                    <div class="modal-timer" id="consultation_timer">00:00</div>
+                </div>
+            </div>
+
+            <!-- Vacant state -->
+            <div id="vacant_section">
+                <div class="modal-vacant">
+                    <div class="modal-vacant-text">No active session — station is vacant</div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-outline" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleSidebar() {
+    const sidebar   = document.getElementById('sidebar');
+    const ov        = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen    = sidebar.classList.toggle('open');
+    ov.style.display        = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none'  : 'flex';
+}
+
+window.addEventListener('scroll', function () {
+    const btn = document.querySelector('.nav-hamburger');
+    if (!btn) return;
+    btn.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+
+document.addEventListener('click', function (e) {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+});
+
+function openTab(evt, tabName) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+    evt.currentTarget.classList.add('active');
+}
+
+let staffTimerInterval;
+
+function startStaffTimer(startTimeMs) {
+    clearInterval(staffTimerInterval);
+    if (!startTimeMs || startTimeMs == 0) return;
+    const start = parseInt(startTimeMs);
+    staffTimerInterval = setInterval(() => {
+        const d  = Math.max(0, Math.floor((Date.now() - start) / 1000));
+        const el = document.getElementById('consultation_timer');
+        if (el) el.innerText = String(Math.floor(d / 60)).padStart(2, '0') + ':' + String(d % 60).padStart(2, '0');
+    }, 1000);
+}
+
+function openStationModal(data) {
+    const modal = document.getElementById('stationModal');
+    document.getElementById('modal_station_no').innerText = 'STATION ' + data.terminal_no;
+    document.getElementById('modal_room_name').innerText  = 'Room ' + data.room_name;
+    document.getElementById('modal_dr_name').innerText    = data.lname ? 'Dr. ' + data.fname + ' ' + data.lname : 'Unassigned';
+
+    if (data.active_ticket) {
+        document.getElementById('serving_section').style.display = 'block';
+        document.getElementById('vacant_section').style.display  = 'none';
+        document.getElementById('modal_ticket_no').innerText = data.active_ticket;
+        startStaffTimer(data.start_ms);
+    } else {
+        document.getElementById('serving_section').style.display = 'none';
+        document.getElementById('vacant_section').style.display  = 'block';
+        clearInterval(staffTimerInterval);
+    }
+    modal.style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('stationModal').style.display = 'none';
+    clearInterval(staffTimerInterval);
+}
+</script>
+</body>
+</html>

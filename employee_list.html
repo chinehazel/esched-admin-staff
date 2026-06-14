@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Directory | eSched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="employee_list.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">BHC STAFF</span>
+                    <span class="expanded-label">BHC STAFF KEVIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO CONTENT -->
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <div class="hero-left">
+                    <h1 class="hero-title">Facility Staff Directory</h1>
+                    <p class="hero-subtitle">Active personnel assigned to <strong>Barangay Tipanoy</strong></p>
+                </div>
+                <!-- <div class="hero-right">
+                    <div class="hero-org">Iligan City Health Office</div>
+                    <div class="hero-module">Human Resources Module</div>
+                </div> -->
+            </div>
+        </div>
+    </div><!-- end hero-banner -->
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png" alt="CHO Logo">
+                <span>LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Close">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="#" target="_blank" class="sidebar-monitor">LIVE MONITOR</a>
+        <a href="dashboard.html"           class="sidebar-link">Dashboard</a>
+        <a href="checkin.html"             class="sidebar-link">Patient Check-in</a>
+        <a href="walkin_registration.html" class="sidebar-link">Walk-in Entry</a>
+        <a href="employee_list.html"       class="sidebar-link active">Employee List</a>
+        <a href="manage_rooms.html"        class="sidebar-link">Room Management</a>
+        <a href="analytics.html"           class="sidebar-link">Analytics</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+</div><!-- end dashboard-wrapper -->
+
+<!-- ── MAIN CONTENT ── -->
+<div class="main-content">
+
+    <!-- SEARCH BAR -->
+    <div class="search-wrap">
+        <div class="search-inner">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" id="staffSearch" onkeyup="filterStaff()"
+                placeholder="Search by name, ID, or clinical service..."
+                class="search-input">
+        </div>
+    </div>
+
+    <!-- STAFF TABLE -->
+    <div class="table-wrap">
+        <table class="staff-table">
+            <thead>
+                <tr>
+                    <th class="col-id">Employee ID</th>
+                    <th class="col-name">Official Name</th>
+                    <th class="col-role">System Designation</th>
+                    <th class="col-creds">Medical Credentials</th>
+                </tr>
+            </thead>
+            <tbody id="staffTableBody">
+                <tr>
+                    <td><span class="emp-id-badge">EMP-001</span></td>
+                    <td><strong class="emp-name">Dela Cruz, Juan</strong></td>
+                    <td><span class="role-badge role-doctor">DOCTOR</span></td>
+                    <td>
+                        <div class="creds-wrap">
+                            <span class="cred-badge">General Consultation</span>
+                            <span class="cred-badge">Prenatal Care</span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="emp-id-badge">EMP-002</span></td>
+                    <td><strong class="emp-name">Santos, Maria</strong></td>
+                    <td><span class="role-badge role-staff">STAFF</span></td>
+                    <td><span class="no-creds">No Clinical Credentials set</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div><!-- end main-content -->
+
+<script>
+function toggleSidebar() {
+    const sidebar   = document.getElementById('sidebar');
+    const ov        = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen    = sidebar.classList.toggle('open');
+    ov.style.display        = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none'  : 'flex';
+}
+
+window.addEventListener('scroll', function () {
+    const btn = document.querySelector('.nav-hamburger');
+    if (!btn) return;
+    btn.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+
+document.addEventListener('click', function (e) {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) {
+        pill.classList.remove('open');
+    }
+});
+
+document.querySelectorAll('.sidebar-link').forEach(link => {
+    if (link.href === window.location.href) {
+        link.classList.add('active');
+    }
+});
+
+function filterStaff() {
+    const filter = document.getElementById('staffSearch').value.toUpperCase();
+    const rows = document.getElementById('staffTableBody').getElementsByTagName('tr');
+    for (let i = 0; i < rows.length; i++) {
+        const cells = rows[i].getElementsByTagName('td');
+        if (cells.length < 4) continue;
+        const id       = cells[0].textContent || cells[0].innerText;
+        const name     = cells[1].textContent || cells[1].innerText;
+        const services = cells[3].textContent || cells[3].innerText;
+        if (id.toUpperCase().indexOf(filter) > -1 ||
+            name.toUpperCase().indexOf(filter) > -1 ||
+            services.toUpperCase().indexOf(filter) > -1) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+</script>
+</body>
+</html>

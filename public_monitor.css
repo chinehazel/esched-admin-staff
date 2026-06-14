@@ -1,0 +1,109 @@
+:root {
+    --primary-blue: #004a99;
+    --urgent-red: #d32f2f;
+    --success-green: #2ecc71;
+    --warning-yellow: #f1c40f;
+    --bg-gray: #f8f9fa;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-gray);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+.monitor-header {
+    background: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.facility-branding h1 {
+    margin: 0;
+    color: var(--primary-blue);
+    font-size: 2.2em;
+    letter-spacing: -1px;
+}
+
+.facility-branding p {
+    margin: 5px 0 0;
+    color: #666;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9em;
+}
+
+.live-clock {
+    text-align: right;
+    color: var(--primary-blue);
+}
+
+#current-time {
+    font-size: 2.5em;
+    font-weight: 900;
+    line-height: 1;
+}
+
+#current-date {
+    font-size: 1.1em;
+    opacity: 0.7;
+    font-weight: bold;
+}
+
+/* CONTENT */
+#monitor-content {
+    flex: 1;
+    padding: 30px;
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* URGENT OVERLAY */
+#urgent-alert {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--urgent-red);
+    color: white;
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    animation: pulse-red 1s infinite alternate;
+}
+
+@keyframes pulse-red {
+    from { background: #d32f2f; }
+    to   { background: #ff5252; }
+}
+
+/* FOOTER */
+.footer {
+    background: #222;
+    color: white;
+    padding: 15px 0;
+    font-size: 1.8em;
+    font-weight: bold;
+    border-top: 5px solid var(--primary-blue);
+}
+
+marquee {
+    width: 100%;
+}

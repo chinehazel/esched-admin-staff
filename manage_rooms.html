@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Management | eSched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="manage_rooms.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">BHC STAFF</span>
+                    <span class="expanded-label">BHC STAFF KEVIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <div class="hero-left">
+                    <h1 class="hero-title">Room Management</h1>
+                    <p class="hero-subtitle">Configure consultation spaces for <strong>Barangay Tipanoy</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:50px;padding:7px 18px 7px 10px;">
+                <span style="font-size:0.85em;font-weight:700;color:white;">LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="#" class="sidebar-monitor">LIVE MONITOR</a>
+        <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="checkin.html" class="sidebar-link">Patient Check-in</a>
+        <a href="walkin_registration.html" class="sidebar-link">Walk-in Entry</a>
+        <a href="employee_list.html" class="sidebar-link">Employee List</a>
+        <a href="manage_rooms.html" class="sidebar-link active">Room Management</a>
+        <a href="analytics.html" class="sidebar-link">Analytics</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <div id="error-banner" class="error-banner">
+        ⚠️ Cannot delete: This room still contains active doctor terminals.
+    </div>
+
+    <div class="action-row">
+        <button onclick="openRegisterModal()" class="btn-register">+ Register New Room</button>
+    </div>
+
+    <div class="table-wrap">
+        <table class="rooms-table">
+            <thead>
+                <tr>
+                    <th class="col-name">Consultation Room Name</th>
+                    <th class="col-status">Staffing Status</th>
+                    <th class="col-personnel">Personnel on Duty</th>
+                    <th class="col-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="room-name">212</span></td>
+                    <td><span class="status-badge status-staffed">1 Active Station</span></td>
+                    <td><span class="personnel-text">Dr. Miller</span></td>
+                    <td>
+                        <button class="btn-terminals" onclick="openTerminalsModal('212', '1')"><svg viewBox="0 0 24 24"><path d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-1 16H5V5h14v14zM7 7h10v2H7zm0 4h10v2H7zm0 4h7v2H7z"/></svg>Manage Terminals</button>
+                        <button class="btn-edit" onclick="openEditModal('212')" title="Edit"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+                        <button class="btn-delete" onclick="confirmDelete('212')" title="Delete"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="room-name">253</span></td>
+                    <td><span class="status-badge status-staffed">2 Active Stations</span></td>
+                    <td><span class="personnel-text">Dr. Maghinay, Gomez</span></td>
+                    <td>
+                        <button class="btn-terminals" onclick="openTerminalsModal('253', '2')"><svg viewBox="0 0 24 24"><path d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-1 16H5V5h14v14zM7 7h10v2H7zm0 4h10v2H7zm0 4h7v2H7z"/></svg>Manage Terminals</button>
+                        <button class="btn-edit" onclick="openEditModal('253')" title="Edit"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+                        <button class="btn-delete" onclick="confirmDelete('253')" title="Delete"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="room-name">Pediatrics Room 1</span></td>
+                    <td><span class="status-badge status-unstaffed">0 Active Stations</span></td>
+                    <td><span class="personnel-vacant">Vacant</span></td>
+                    <td>
+                        <button class="btn-terminals" onclick="openTerminalsModal('Pediatrics Room 1', '0')"><svg viewBox="0 0 24 24"><path d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-1 16H5V5h14v14zM7 7h10v2H7zm0 4h10v2H7zm0 4h7v2H7z"/></svg>Manage Terminals</button>
+                        <button class="btn-edit" onclick="openEditModal('Pediatrics Room 1')" title="Edit"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+                        <button class="btn-delete" onclick="confirmDelete('Pediatrics Room 1')" title="Delete"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     EDIT / REGISTER ROOM MODAL
+══════════════════════════════════════ -->
+<div id="roomModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Register Room</h3>
+            <span onclick="closeModal('roomModal')" class="modal-close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">Official Room Designation</label>
+                <input type="text" id="modalRoomName" placeholder="e.g. Pediatrics Room A" class="form-input">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-save">Save Room</button>
+                <button onclick="closeModal('roomModal')" class="btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MANAGE TERMINALS MODAL
+══════════════════════════════════════ -->
+<div id="terminalsModal" class="modal">
+    <div class="terminals-modal-content">
+
+        <div class="terminals-modal-header">
+            <div class="header-left">
+                <h3>Station Setup: <span id="termRoomName">Room 212</span></h3>
+                <p>Assign clinical personnel to active consultation hardware</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div id="deploySuccessPill" class="success-pill" style="display:none;">
+                    ✓ Physician Deployed
+                </div>
+                <span onclick="closeModal('terminalsModal')" class="modal-close">&times;</span>
+            </div>
+        </div>
+
+        <div class="terminals-modal-body">
+
+            <!-- LEFT: Deploy form -->
+            <div class="deploy-panel">
+                <h4>Deploy Physician</h4>
+                <p>Select an active doctor from the facility pool.</p>
+
+                <label class="form-label">Search Physician Pool</label>
+                <select id="doctorSelect" onchange="previewCredentials(this.value)" class="form-input">
+                    <option value="">-- Choose Doctor --</option>
+                    <option value="1">Dr. Aguilar, Maria</option>
+                    <option value="2">Dr. Dela Cruz, Jose</option>
+                    <option value="3">Dr. Reyes, Ana</option>
+                    <option value="4">Dr. Santos, Pedro</option>
+                </select>
+
+                <div id="credentialsPreview" class="credentials-preview">
+                    <span class="cred-label">Verified Credentials</span>
+                    <div id="credList"></div>
+                </div>
+
+                <button class="btn-deploy" onclick="deployDoctor()">Deploy to Room Station</button>
+            </div>
+
+            <!-- RIGHT: Active stations table -->
+            <div class="stations-panel">
+                <table class="stations-table">
+                    <thead>
+                        <tr>
+                            <th>Station ID</th>
+                            <th>Personnel</th>
+                            <th>Credentials</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stationsBody">
+                        <!-- Populated by JS based on room -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+/* ══════ SIDEBAR & NAV ══════ */
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen = sidebar.classList.toggle('open');
+    ov.style.display = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none' : 'flex';
+}
+window.addEventListener('scroll', () => {
+    document.querySelector('.nav-hamburger')?.classList.toggle('scrolled', window.scrollY > 80);
+});
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+});
+
+/* ══════ MODAL HELPERS ══════ */
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+window.addEventListener('click', e => {
+    ['roomModal','terminalsModal'].forEach(id => {
+        if (e.target.id === id) closeModal(id);
+    });
+});
+
+/* ══════ REGISTER / EDIT MODAL ══════ */
+function openRegisterModal() {
+    document.getElementById('modalTitle').innerText = 'Register New Room';
+    document.getElementById('modalRoomName').value = '';
+    openModal('roomModal');
+}
+function openEditModal(roomName) {
+    document.getElementById('modalTitle').innerText = 'Update Room Name';
+    document.getElementById('modalRoomName').value = roomName;
+    openModal('roomModal');
+}
+function confirmDelete(roomName) {
+    if (confirm(`Delete room "${roomName}"? This cannot be undone.`)) {
+        alert('(Demo) Room deleted.');
+    }
+}
+
+/* ══════ TERMINALS MODAL ══════ */
+
+// Sample station data per room (for demo)
+const roomStations = {
+    '212': [
+        { id: 'T-01', doctor: 'Miller, James', creds: 'General Medicine • Pediatrics' }
+    ],
+    '253': [
+        { id: 'T-02', doctor: 'Maghinay, Lorna', creds: 'OB-GYN • Family Medicine' },
+        { id: 'T-03', doctor: 'Gomez, Ricardo', creds: 'General Medicine' }
+    ],
+    'Pediatrics Room 1': []
+};
+
+// Sample credentials per doctor
+const doctorCreds = {
+    '1': ['Family Medicine', 'Pediatrics'],
+    '2': ['General Medicine', 'Internal Medicine'],
+    '3': ['OB-GYN', 'Family Medicine'],
+    '4': ['General Medicine', 'Geriatrics'],
+};
+
+function openTerminalsModal(roomName, stationCount) {
+    document.getElementById('termRoomName').innerText = roomName;
+    document.getElementById('deploySuccessPill').style.display = 'none';
+    document.getElementById('doctorSelect').value = '';
+    document.getElementById('credentialsPreview').style.display = 'none';
+    renderStations(roomName);
+    openModal('terminalsModal');
+}
+
+function renderStations(roomName) {
+    const tbody = document.getElementById('stationsBody');
+    const stations = roomStations[roomName] || [];
+    if (stations.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="stations-empty">No active stations in this room.</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = stations.map(s => `
+        <tr>
+            <td><span class="station-id">${s.id}</span></td>
+            <td><span class="station-doctor">Dr. ${s.doctor}</span></td>
+            <td><span class="station-creds">${s.creds || 'No credentials'}</span></td>
+            <td>
+                <button class="btn-vacate" onclick="vacateStation(this, '${s.id}')">VACATE</button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function previewCredentials(empId) {
+    const preview = document.getElementById('credentialsPreview');
+    const list = document.getElementById('credList');
+    if (!empId) { preview.style.display = 'none'; return; }
+    const creds = doctorCreds[empId] || [];
+    if (creds.length > 0) {
+        list.innerHTML = creds.map(c => `<div class="cred-item">${c}</div>`).join('');
+    } else {
+        list.innerHTML = '<span style="color:#ef4444;font-size:0.82em;">⚠ No medical credentials found.</span>';
+    }
+    preview.style.display = 'block';
+}
+
+function deployDoctor() {
+    const sel = document.getElementById('doctorSelect');
+    if (!sel.value) { alert('Please select a doctor first.'); return; }
+    document.getElementById('deploySuccessPill').style.display = 'flex';
+    sel.value = '';
+    document.getElementById('credentialsPreview').style.display = 'none';
+    setTimeout(() => {
+        document.getElementById('deploySuccessPill').style.display = 'none';
+    }, 3000);
+}
+
+function vacateStation(btn, stationId) {
+    if (confirm(`Remove doctor from station ${stationId}?`)) {
+        btn.closest('tr').remove();
+        const tbody = document.getElementById('stationsBody');
+        if (tbody.children.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" class="stations-empty">No active stations in this room.</td></tr>`;
+        }
+    }
+}
+</script>
+</body>
+</html>

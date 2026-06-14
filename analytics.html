@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | eSched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">BHC STAFF</span>
+                    <span class="expanded-label">BHC STAFF KEVIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO CONTENT -->
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <div class="hero-left">
+                    <h1 class="hero-title">Analytics</h1>
+                    <p class="hero-subtitle">Appointment and service data for <strong>Barangay Tipanoy</strong></p>
+                </div>
+
+
+            </div>
+        </div>
+    </div><!-- end hero-banner -->
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png" alt="CHO Logo">
+                <span>LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Close">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="#" target="_blank" class="sidebar-monitor">LIVE MONITOR</a>
+        <a href="dashboard.html"           class="sidebar-link">Dashboard</a>
+        <a href="checkin.html"             class="sidebar-link">Patient Check-in</a>
+        <a href="walkin_registration.html" class="sidebar-link">Walk-in Entry</a>
+        <a href="employee_list.html"       class="sidebar-link">Employee List</a>
+        <a href="manage_rooms.html"        class="sidebar-link">Room Management</a>
+        <a href="analytics.html"           class="sidebar-link active">Analytics</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+</div><!-- end dashboard-wrapper -->
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        
+        <div class="filter-left">
+<span class="date-badge">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+  <span id="display-range">Today: Loading...</span>
+</span>
+        </div>
+
+        <div class="filter-right">
+            <form method="GET" class="filter-form">
+                <select name="view_type" id="range_select" onchange="toggleRangeInputs(this.value)" class="filter-select">
+                    <option value="today" selected>Today Only</option>
+                    <option value="all">Total History</option>
+                    <option value="range">Custom Range...</option>
+                </select>
+                <div id="range_inputs" class="range-inputs">
+                    <input type="date" name="start_date" class="filter-date">
+                    <span class="range-sep">to</span>
+                    <input type="date" name="end_date" class="filter-date">
+                </div>
+                <button type="submit" class="btn-apply">Apply</button>
+            </form>
+            <form action="../api/generate_report.php" method="POST" target="_blank">
+                <input type="hidden" name="facility_id" value="">
+                <input type="hidden" name="start_date" value="">
+                <input type="hidden" name="end_date" value="">
+
+<button type="submit" class="btn-export">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  Export PDF
+</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- CHARTS GRID -->
+    <div class="charts-grid">
+
+        <div class="chart-card">
+            <h3 class="chart-title">Service Volume <span class="chart-subtitle">(Selected Period)</span></h3>
+            <canvas id="serviceChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3 class="chart-title">Priority Distribution</h3>
+            <div class="doughnut-wrap">
+                <canvas id="priorityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card chart-full">
+            <h3 class="chart-title">Check-in Volume <span class="chart-subtitle">(Last 7 Days)</span></h3>
+            <canvas id="trendChart" height="80"></canvas>
+        </div>
+
+    </div>
+</div><!-- end main-content -->
+
+<script>
+function toggleSidebar() {
+    const sidebar   = document.getElementById('sidebar');
+    const ov        = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen    = sidebar.classList.toggle('open');
+    ov.style.display        = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none'  : 'flex';
+}
+
+window.addEventListener('scroll', function () {
+    const btn = document.querySelector('.nav-hamburger');
+    if (!btn) return;
+    btn.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+
+document.addEventListener('click', function (e) {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+});
+
+document.querySelectorAll('.sidebar-link').forEach(link => {
+    if (link.href === window.location.href) link.classList.add('active');
+});
+
+function toggleRangeInputs(val) {
+    document.getElementById('range_inputs').style.display = (val === 'range') ? 'flex' : 'none';
+}
+
+/* ── Charts ── */
+const serviceLabels = ["General Consultation", "Immunization", "Prenatal Care", "Laboratory", "Dental"];
+const serviceCounts = [42, 30, 18, 25, 10];
+const priorityData  = [78, 22];
+const trendLabels   = ["Apr 23", "Apr 24", "Apr 25", "Apr 26", "Apr 27", "Apr 28", "Apr 29"];
+const trendCounts   = [15, 22, 18, 30, 25, 20, 28];
+
+Chart.defaults.font.family = "'Public Sans', sans-serif";
+
+new Chart(document.getElementById('serviceChart'), {
+    type: 'bar',
+    data: {
+        labels: serviceLabels,
+        datasets: [{ data: serviceCounts, backgroundColor: '#333192', borderRadius: 8 }]
+    },
+    options: {
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: { x: { grid: { display: false } }, y: { grid: { display: false } } }
+    }
+});
+
+new Chart(document.getElementById('priorityChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Regular', 'Priority'],
+        datasets: [{ data: priorityData, backgroundColor: ['#c4b0e8', '#F4AD53'], hoverOffset: 10 }]
+    },
+    options: {
+        plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20, font: { family: "'Public Sans', sans-serif" } } } },
+        cutout: '70%'
+    }
+});
+
+new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+        labels: trendLabels,
+        datasets: [{
+            label: 'Check-ins',
+            data: trendCounts,
+            borderColor: '#333192',
+            backgroundColor: 'rgba(51, 49, 146, 0.08)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5,
+            pointBackgroundColor: '#fff',
+            pointBorderColor: '#333192',
+            pointBorderWidth: 2
+        }]
+    },
+    options: {
+        scales: {
+            y: { beginAtZero: true, grid: { borderDash: [5, 5] } },
+            x: { grid: { display: false } }
+        }
+    }
+});
+</script>
+</body>
+</html>

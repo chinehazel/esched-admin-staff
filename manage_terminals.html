@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Station Setup | eSched</title>
+    <link rel="stylesheet" href="manage_terminals.css">
+</head>
+<body>
+
+<div style="padding: 30px; font-family: 'Segoe UI', sans-serif; background: #f4f7f6; min-height: 100vh;">
+
+    <div style="margin-bottom: 20px;">
+        <a href="manage_rooms.html" style="color: #1e3a8a; text-decoration: none; font-weight: bold; font-size: 0.85em;">← Back to Room List</a>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div style="background: white; padding: 25px 35px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px; border-left: 10px solid #1e3a8a; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 style="margin:0; color: #1e3a8a; font-size: 1.8em; letter-spacing: -1px;">Station Setup: [Room Name]</h1>
+            <p style="margin: 5px 0 0; color: #64748b; font-size: 0.9em; font-weight: 600;">Assign clinical personnel to active consultation hardware</p>
+        </div>
+        <!-- Success message shown conditionally via JS if needed -->
+        <div id="success-msg" style="display:none; background: #f0fff4; color: #16a34a; padding: 10px 20px; border-radius: 10px; font-size: 0.85em; font-weight: bold; border: 1px solid #b2f5ea;">
+            ✓ Physician Deployed
+        </div>
+    </div>
+
+    <!-- Error message placeholder -->
+    <div id="error-msg" style="display:none; background: #fff5f5; color: #c53030; padding: 20px; border-radius: 15px; border: 1px solid #feb2b2; margin-bottom: 30px; font-weight: bold;"></div>
+
+    <div style="display: grid; grid-template-columns: 380px 1fr; gap: 30px; align-items: start;">
+
+        <!-- DEPLOY FORM -->
+        <div class="setup-card" style="padding: 30px;">
+            <h3 style="margin: 0 0 10px 0; color: #1e3a8a; font-size: 1.1em;">Deploy Physician</h3>
+            <p style="font-size: 0.8em; color: #64748b; margin-bottom: 25px; line-height: 1.5;">Select an active doctor from the facility pool.</p>
+
+            <form method="POST">
+                <label class="form-label">Search Physician Pool</label>
+                <select name="employee_id" onchange="filterServices(this.value)" required class="form-input" style="margin-bottom: 25px;">
+                    <option value="">-- Choose Doctor --</option>
+                    <!-- Options populated server-side -->
+                </select>
+
+                <div id="service_preview" style="display:none; margin-bottom: 30px;">
+                    <label class="form-label" style="color: #1e3a8a;">Verified Credentials</label>
+                    <div id="service_list" style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; font-size: 0.8em; color: #475569; line-height: 1.8;"></div>
+                </div>
+
+                <button type="submit" name="create_terminal" style="width:100%; background:#1e3a8a; color:white; border:none; padding:15px; border-radius:12px; font-weight:800; cursor:pointer;">
+                    Deploy to Room Station
+                </button>
+            </form>
+        </div>
+
+        <!-- TERMINALS TABLE -->
+        <div class="setup-card">
+            <table width="100%" cellpadding="18" style="border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="background: #1e3a8a; color: white; text-transform: uppercase; font-size: 0.7em; letter-spacing: 1.5px;">
+                        <th style="padding-left: 30px;">Station ID</th>
+                        <th>Personnel</th>
+                        <th>Credentials</th>
+                        <th style="text-align: right; padding-right: 30px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="terminals-body">
+                    <!-- Rows populated server-side or via API -->
+                    <tr>
+                        <td colspan="4" align="center" style="padding: 100px; color: #94a3b8; font-style: italic;">No active stations in this room.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function filterServices(empId) {
+        const preview = document.getElementById('service_preview');
+        const list = document.getElementById('service_list');
+        if (!empId) { preview.style.display = 'none'; return; }
+
+        fetch(`../api/get_doctor_credentials.php?employee_id=${empId}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.length > 0) {
+                    list.innerHTML = data.map(s => `<div>● ${s.servicename}</div>`).join('');
+                } else {
+                    list.innerHTML = '<span style="color:#ef4444;">⚠ No medical credentials found.</span>';
+                }
+                preview.style.display = 'block';
+            });
+    }
+
+    // Show success/error from URL params
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('msg') === 'Deployed') {
+        document.getElementById('success-msg').style.display = 'block';
+    }
+</script>
+</body>
+</html>

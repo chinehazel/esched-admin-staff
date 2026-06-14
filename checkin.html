@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Check-in | eSched</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="checkin.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-design"></div>
+
+        <button class="nav-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div>
+            <div class="nav-profile-wrap">
+                <div class="nav-profile-pill" id="profilePill" onclick="toggleProfile()">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    </div>
+                    <span class="collapsed-label">BHC STAFF</span>
+                    <span class="expanded-label">BHC STAFF KEVIN</span>
+                    <a href="#" class="logout-btn" onclick="event.stopPropagation()">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </div><!-- end hero-banner -->
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="sidebar-nav-row">
+            <div class="nav-logo-pill sidebar-logo-pill">
+                <img src="img/CHOLOGO.png" alt="CHO Logo">
+                <span>LGU Iligan &ndash; CHO</span>
+            </div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Close">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <a href="#" target="_blank" class="sidebar-monitor">LIVE MONITOR</a>
+        <a href="dashboard.html"           class="sidebar-link">Dashboard</a>
+        <a href="checkin.html"             class="sidebar-link">Patient Check-in</a>
+        <a href="walkin_registration.html" class="sidebar-link">Walk-in Entry</a>
+        <a href="employee_list.html"       class="sidebar-link">Employee List</a>
+        <a href="manage_rooms.html"        class="sidebar-link">Room Management</a>
+        <a href="analytics.html"           class="sidebar-link">Analytics</a>
+        <div class="sidebar-footer">LGU ILIGAN e-SCHED v1.0</div>
+    </div>
+
+</div><!-- end dashboard-wrapper -->
+
+<!-- ── MAIN CONTENT (original) ── -->
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+    <div class="kiosk-card">
+        <div class="kiosk-header">
+            <div class="kiosk-hero-bg"></div>
+            <div class="kiosk-hero-overlay"></div>
+            <div class="kiosk-hero-design"></div>
+            <div class="kiosk-hero-content">
+                <div style="font-size: 0.72em; text-transform: uppercase; letter-spacing: 3px; font-weight: 800; color: var(--amber); margin-bottom: 10px;">Scheduled Appointment Arrival</div>
+                <h1 style="margin: 0; font-size: 2em; letter-spacing: -1px; color: white;">[Facility Name — from PHP]</h1>
+                <p style="margin: 8px 0 0; font-size: 0.9em; color: rgba(255,255,255,0.75); font-weight: 600;">Iligan City Health Office Portal</p>
+            </div>
+        </div>
+
+        <div style="padding: 50px;">
+            <form id="checkinForm">
+                <div style="text-align: center; margin-bottom: 35px;">
+                    <label style="display: block; font-weight: 800; font-size: 0.75em; color: #94a3b8; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">
+                        Enter 12-Digit Verification Key
+                    </label>
+                    <input type="text" name="ticket_number" id="ticketInput" required autocomplete="off"
+                        placeholder="YYYYMMDDXXXX" maxlength="15" autofocus class="input-display">
+                </div>
+                <button type="submit" id="submitBtn" class="btn-verify">VERIFY APPOINTMENT</button>
+            </form>
+
+            <div style="margin-top: 45px; padding: 25px; background: #f8fafc; border-radius: 20px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 20px;">
+                <div style="background: #333192; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 900;">i</div>
+                <p style="font-size: 0.85em; color: #64748b; line-height: 1.6; margin: 0;">
+                    <b>Kiosk Instructions:</b> Input the full year, month, and day followed by your unique 4-character suffix (e.g. <b>20260414</b> + <b>A3B9</b>).
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="dashboard.html" style="color: #94a3b8; text-decoration: none; font-weight: 700; font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px;">Exit Kiosk Mode</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div id="successOverlay" class="overlay">
+    <div style="background: var(--success); color:white; width:120px; height:120px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:4em; margin-bottom:25px; box-shadow: 0 15px 30px rgba(5, 150, 105, 0.2);">✓</div>
+    <h1 style="color: var(--primary); font-size: 3em; margin: 0; letter-spacing: -1px;">Welcome, <span id="patientName">Patient</span>!</h1>
+    <p style="font-size: 1.2em; color: #64748b; margin-top: 10px;">Your arrival has been recorded for ticket:</p>
+    <div id="displayTicket" style="font-size: 3.5em; font-weight: 900; color: var(--primary); font-family: monospace; letter-spacing: 2px; margin: 15px 0;">---</div>
+    <p style="color:#059669; font-size: 1.3em; font-weight: 700;">Please proceed to the Triage Area.</p>
+    <p style="color:#cbd5e0; font-size: 0.8em; margin-top: 40px; text-transform: uppercase; font-weight: 800;">Refreshing in <span id="timer">6</span>s</p>
+</div>
+
+<!-- ERROR OVERLAY -->
+<div id="errorOverlay" class="overlay">
+    <div style="background: var(--danger); color:white; width:100px; height:100px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:3em; margin-bottom:25px;">✕</div>
+    <h1 style="color: var(--danger); font-size: 2.5em; margin: 0;">Verification Denied</h1>
+    <p id="errorMsg" style="font-size: 1.2em; color: #64748b; margin: 15px 0 40px; max-width: 400px; line-height: 1.6;">Invalid Key.</p>
+    <button onclick="closeError()" class="btn-verify" style="width: auto; padding: 15px 50px;">Try Again</button>
+</div>
+
+<script>
+function toggleSidebar() {
+    const sidebar   = document.getElementById('sidebar');
+    const ov        = document.getElementById('sidebar-overlay');
+    const hamburger = document.querySelector('.nav-hamburger');
+    const isOpen    = sidebar.classList.toggle('open');
+    ov.style.display        = isOpen ? 'block' : 'none';
+    hamburger.style.display = isOpen ? 'none'  : 'flex';
+}
+
+window.addEventListener('scroll', function () {
+    const btn = document.querySelector('.nav-hamburger');
+    if (!btn) return;
+    btn.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+function toggleProfile() {
+    document.getElementById('profilePill').classList.toggle('open');
+}
+
+document.addEventListener('click', function (e) {
+    const pill = document.getElementById('profilePill');
+    if (pill && !pill.contains(e.target)) {
+        pill.classList.remove('open');
+    }
+});
+
+document.querySelectorAll('.sidebar-link').forEach(link => {
+    if (link.href === window.location.href) {
+        link.classList.add('active');
+    }
+});
+
+/* ── Check-in form ── */
+const form      = document.getElementById('checkinForm');
+const submitBtn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    submitBtn.innerText  = "CHECKING DATABASE...";
+    submitBtn.disabled   = true;
+
+    fetch('../actions/process_checkin.php', { method: 'POST', body: new FormData(this) })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) { showSuccess(data); }
+            else              { showError(data.error); }
+        })
+        .catch(() => showError('system_error'));
+});
+
+function showSuccess(data) {
+    document.getElementById('patientName').innerText    = data.patient_name;
+    document.getElementById('displayTicket').innerText  = data.ticket;
+    document.getElementById('successOverlay').style.display = 'flex';
+    let sec = 6;
+    const t = setInterval(() => {
+        sec--;
+        document.getElementById('timer').innerText = sec;
+        if (sec <= 0) { clearInterval(t); location.reload(); }
+    }, 1000);
+}
+
+function showError(errType) {
+    const msgs = {
+        wrong_facility:  "This appointment is registered at a different Health Center.",
+        expired:         "This appointment has already expired (Past Date).",
+        future:          "This appointment is scheduled for a future date. Please return on your scheduled day.",
+        already_checked: "This patient is already verified and in the queue.",
+    };
+    document.getElementById('errorMsg').innerText = msgs[errType] || "The ticket number entered was not found in our system.";
+    document.getElementById('errorOverlay').style.display = 'flex';
+    submitBtn.innerText = "VERIFY APPOINTMENT";
+    submitBtn.disabled  = false;
+}
+
+function closeError() {
+    document.getElementById('errorOverlay').style.display = 'none';
+    document.getElementById('ticketInput').value = "";
+    document.getElementById('ticketInput').focus();
+}
+</script>
+</body>
+</html>

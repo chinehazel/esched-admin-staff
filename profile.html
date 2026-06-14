@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Profile | eSched</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<div style="max-width: 800px; margin: 40px auto; display: flex; gap: 30px; font-family: sans-serif;">
+
+    <!-- PROFILE FORM CARD -->
+    <div style="flex: 1; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <h3 style="margin-top:0; color:#004a99;">Staff Profile</h3>
+        <p style="color:#666; font-size:0.85em; margin-bottom:25px;">Manage your basic information for the LGU registry.</p>
+
+        <form action="../actions/update_profile.php" method="POST">
+            <label class="field-label">PHONE NUMBER</label>
+            <input type="text" name="phone" value="" class="field-input">
+
+            <label class="field-label">EMAIL ADDRESS</label>
+            <input type="email" name="email" value="" class="field-input">
+
+            <button type="submit" class="save-btn">Save Changes</button>
+        </form>
+    </div>
+
+    <!-- STATS CARD -->
+    <div style="width: 250px; background: #004a99; color: white; padding: 30px; border-radius: 12px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+        <div style="font-size: 0.9em; opacity: 0.8; margin-bottom: 10px;">TRIAGE TODAY</div>
+        <div id="triage-count" style="font-size: 4em; font-weight: bold;">0</div>
+        <div style="font-size: 0.8em; margin-top: 10px;">Patients Processed</div>
+    </div>
+
+</div>
+
+</body>
+</html>

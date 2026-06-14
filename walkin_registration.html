@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walk-in Patient Registry | eSched</title>
+    <link rel="stylesheet" href="walkin_registration.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+
+
+        <!-- <nav class="top-nav">
+            <div class="nav-left">
+                <div class="nav-logo-pill">
+                    <img src="img/CHOLOGO.png" alt="CHO Logo">
+                    <span>LGU Iligan &ndash; CHO</span>
+                </div>
+            </div></nav> -->
+
+<!-- MAIN -->
+<main class="walkin-main">
+    <div class="walkin-container">
+
+        <!-- UNIFIED CARD: progress bar + all form steps share one glass card -->
+        <div class="walkin-card">
+
+
+            <!-- CARD HEADER (matches checkin page style) -->
+<div class="walkin-card-header">
+    <div class="walkin-hero-bg"></div>
+    <div class="walkin-hero-overlay"></div>
+    <div class="walkin-hero-design"></div>
+    <div class="walkin-hero-content">
+    <img src="img/LOGO.svg" alt="eSched" class="walkin-hero-logo">
+        <h1 class="walkin-hero-title">[Facility Name — from PHP]</h1>
+    </div>
+</div>
+
+            <!-- PROGRESS BAR -->
+            <div class="progress-bar">
+                <div class="progress-track">
+
+                    <div class="progress-step active" id="prog-1">
+                        <div class="progress-dot">
+                            <i class="fa-solid fa-check"></i>
+                            <span class="step-num">1</span>
+                        </div>
+                        <span class="progress-label">Service</span>
+                    </div>
+
+                    <div class="progress-line" id="line-1"></div>
+
+                    <div class="progress-step" id="prog-2">
+                        <div class="progress-dot">
+                            <i class="fa-solid fa-check"></i>
+                            <span class="step-num">2</span>
+                        </div>
+                        <span class="progress-label">Patient Info</span>
+                    </div>
+
+                    <div class="progress-line" id="line-2"></div>
+
+                    <div class="progress-step" id="prog-3">
+                        <div class="progress-dot">
+                            <i class="fa-solid fa-check"></i>
+                            <span class="step-num">3</span>
+                        </div>
+                        <span class="progress-label">Review &amp; Confirm</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- DIVIDER -->
+            <div class="progress-divider"></div>
+
+            <!-- FORM STEPS -->
+            <form id="walkinForm">
+                <input type="hidden" name="facility_id" value="">
+                <input type="hidden" name="appt_date" value="">
+                <input type="hidden" name="slot_type" value="">
+
+                <!-- ── STEP 1: Service ── -->
+                <div class="walkin-section active" id="step1">
+
+                    <div>
+                        <h2 class="section-title">Select a Service</h2>
+                        <p class="section-subtitle">
+                            Current Session: &nbsp;
+                            <span class="session-badge">Morning</span>
+                        </p>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Clinical Category</label>
+                        <div class="select-wrap">
+                            <select name="service_id" id="service_select" class="form-select" required onchange="showReqs()">
+                                <option value="">-- Select Service --</option>
+                                <option value="1" data-req="Bring updated vaccination card.">Immunization</option>
+                                <option value="2" data-req="Fasting required 8 hours prior.">Laboratory</option>
+                                <option value="3" data-req="Bring PhilHealth ID if available.">General Consultation</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="req-box" id="req_box">
+                        <div class="req-icon"></div>
+                        <div>
+                            <span class="req-title">Service Protocols</span>
+                            <span class="req-text" id="req_text"></span>
+                        </div>
+                    </div>
+
+                    <div class="walkin-actions" style="justify-content: flex-end;">
+                        <button type="button" class="btn-next" onclick="nextStep(2)">Patient Profile →</button>
+                    </div>
+
+                </div>
+
+                <!-- ── STEP 2: Patient Info ── -->
+                <div class="walkin-section" id="step2">
+
+                    <div>
+                        <h2 class="section-title">Patient Identity</h2>
+                        <p class="section-subtitle">Enter the patient's personal details</p>
+                    </div>
+
+                    <div class="input-group col-2">
+                        <div class="form-field">
+                            <label class="form-label">First Name</label>
+                            <input type="text" name="fname" placeholder="e.g. Juan" class="form-input" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" name="lname" placeholder="e.g. Dela Cruz" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group col-3-2">
+                        <div class="form-field">
+                            <label class="form-label">Barangay</label>
+                            <input type="text" name="barangay" placeholder="e.g. Tipanoy" class="form-input" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label">City</label>
+                            <input type="text" name="city" value="Iligan City" class="form-input" readonly>
+                        </div>
+                    </div>
+
+                    <div class="input-group col-2-3">
+                        <div class="form-field">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" name="birthdate" id="in_bday" class="form-input" required onchange="calcAge()">
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label">Sex</label>
+                            <div class="select-wrap">
+                                <select name="sex" class="form-select" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fast-track-box">
+                        <label class="fast-track-label">
+                            <input type="checkbox" name="is_fast_track" value="true">
+                            <div>
+                                <span class="fast-track-title">EMERGENCY FAST-TRACK</span>
+                                <span class="fast-track-sub">Bypass triage for Senior Citizens, PWD, or Critical Cases.</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="walkin-actions">
+                        <button type="button" class="btn-back" onclick="nextStep(1)">← Back</button>
+                        <button type="button" class="btn-next" onclick="populateReview()">Review Details →</button>
+                    </div>
+
+                </div>
+
+                <!-- ── STEP 3: Review & Confirm ── -->
+                <div class="walkin-section" id="step3">
+
+                    <div>
+                        <h2 class="section-title">Verify Patient Entry</h2>
+                        <p class="section-subtitle">Please confirm the details before issuing a ticket.</p>
+                    </div>
+
+                    <div class="review-grid" id="review_content"></div>
+
+                    <div class="walkin-actions">
+                        <button type="button" class="btn-back" onclick="nextStep(2)">← Modify Info</button>
+                        <button type="submit" id="finalSubmitBtn" class="btn-confirm">
+                            Confirm &amp; Issue Ticket &nbsp;<i class="fa-solid fa-check"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div><!-- end walkin-card -->
+
+    </div>
+</main>
+
+<!-- SUCCESS OVERLAY -->
+<div id="kioskSuccessOverlay">
+    <div class="success-icon">✓</div>
+    <h1 class="success-title">Ticket Issued!</h1>
+    <p class="success-sub">The patient has been added to the live queue.</p>
+
+    <div class="ticket-card">
+        <div id="qrcode-kiosk" style="display:inline-block; margin-bottom:12px;"></div>
+        <span class="ticket-label">Official Ticket ID</span>
+        <div class="ticket-number" id="displayTicket">---</div>
+        <span class="ticket-priority" id="displayPriority">STANDARD ROUTINE</span>
+    </div>
+
+    <div class="success-btns">
+        <button onclick="window.print()" class="btn-print"> Print Copy</button>
+        <button onclick="resetKiosk()" class="btn-next">Start New Entry</button>
+    </div>
+
+    <p class="success-timer">Auto-resetting in <span id="timer">8</span>s</p>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const sidebar   = document.getElementById('sidebar');
+        const ov        = document.getElementById('sidebar-overlay');
+        const hamburger = document.querySelector('.nav-hamburger');
+        const isOpen    = sidebar.classList.toggle('open');
+        ov.style.display        = isOpen ? 'block' : 'none';
+        hamburger.style.display = isOpen ? 'none'  : 'flex';
+    }
+    window.addEventListener('scroll', function () {
+        const btn = document.querySelector('.nav-hamburger');
+        if (!btn) return;
+        btn.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    function toggleProfile() {
+        document.getElementById('profilePill').classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+        const pill = document.getElementById('profilePill');
+        if (pill && !pill.contains(e.target)) pill.classList.remove('open');
+    });
+
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+        if (link.href === window.location.href) link.classList.add('active');
+    });
+
+    function nextStep(step) {
+        document.querySelectorAll('.walkin-section').forEach(el => el.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+        document.querySelectorAll('.progress-step').forEach((el, i) => {
+            el.classList.remove('active', 'done');
+            if (i < step - 1) el.classList.add('done');
+            else if (i === step - 1) el.classList.add('active');
+        });
+        document.querySelectorAll('.progress-line').forEach((el, i) => {
+            el.classList.toggle('done', i < step - 1);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showReqs() {
+        const sel = document.getElementById('service_select');
+        const req = sel.options[sel.selectedIndex].getAttribute('data-req');
+        const box = document.getElementById('req_box');
+        if (sel.value) {
+            document.getElementById('req_text').innerText = req || 'General protocols apply.';
+            box.classList.add('visible');
+        } else {
+            box.classList.remove('visible');
+        }
+    }
+
+    function calcAge() {}
+
+    function populateReview() {
+        const f = new FormData(document.getElementById('walkinForm'));
+        const sel = document.getElementById('service_select');
+        const serviceName = sel.options[sel.selectedIndex].text;
+        const isUrgent = f.get('is_fast_track') === 'true';
+        document.getElementById('review_content').innerHTML = `
+            <div class="review-item">
+                <label>Patient Name</label>
+                <strong>${f.get('fname')} ${f.get('lname')}</strong>
+            </div>
+            <div class="review-item">
+                <label>Address</label>
+                <strong>Brgy. ${f.get('barangay')}, ${f.get('city')}</strong>
+            </div>
+            <div class="review-item highlight">
+                <label>Service</label>
+                <strong>${serviceName}</strong>
+            </div>
+            <div class="review-item ${isUrgent ? 'urgent' : ''}">
+                <label>Priority</label>
+                <strong>${isUrgent ? '⚡ FAST-TRACK' : 'Standard Routine'}</strong>
+            </div>
+        `;
+        nextStep(3);
+    }
+
+    document.getElementById('walkinForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('finalSubmitBtn');
+        submitBtn.innerText = 'Processing...';
+        submitBtn.disabled = true;
+        fetch('../actions/process_walkin.php', { method: 'POST', body: new FormData(this) })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('displayTicket').innerText = data.ticket;
+                    document.getElementById('displayPriority').innerText = data.priority + ' QUEUE';
+                    document.getElementById('displayPriority').style.color =
+                        (data.priority === 'URGENT') ? '#dc2626' : '#059669';
+                    document.getElementById('qrcode-kiosk').innerHTML = '';
+                    new QRCode(document.getElementById('qrcode-kiosk'), {
+                        text: data.ticket, width: 110, height: 110, colorDark: '#1a1f5e'
+                    });
+                    document.getElementById('kioskSuccessOverlay').style.display = 'flex';
+                    startCountdown();
+                } else {
+                    alert('Error: ' + data.message);
+                    submitBtn.innerText = 'Confirm & Issue Ticket ✓';
+                    submitBtn.disabled = false;
+                }
+            });
+    });
+
+    let timerInterval;
+    function startCountdown() {
+        let sec = 8;
+        document.getElementById('timer').innerText = sec;
+        timerInterval = setInterval(() => {
+            sec--;
+            document.getElementById('timer').innerText = sec;
+            if (sec <= 0) { clearInterval(timerInterval); resetKiosk(); }
+        }, 1000);
+    }
+
+    function resetKiosk() {
+        clearInterval(timerInterval);
+        document.getElementById('kioskSuccessOverlay').style.display = 'none';
+        document.getElementById('walkinForm').reset();
+        document.getElementById('req_box').classList.remove('visible');
+        document.getElementById('finalSubmitBtn').disabled = false;
+        document.getElementById('finalSubmitBtn').innerHTML = 'Confirm & Issue Ticket &nbsp;<i class="fa-solid fa-check"></i>';
+        nextStep(1);
+    }
+</script>
+</body>
+</html>
